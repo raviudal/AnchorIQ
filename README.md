@@ -76,10 +76,15 @@
 - .NET Framework 4.8
 - Microsoft Edge WebView2 Runtime
 
-### Build & Run
+### Quick Run (No Build Needed)
+After cloning or downloading the ZIP, just double-click **`EquityAvwapApp.exe`** (or **`Run_AnchorIQ.bat`**).
+
+All required runtime DLLs, `charting_library`, `scanner_chart.html`, `EQUITY_L.csv`, and `nse_etf_data.csv` are already included in the repo root.
+
+> **Note:** On first launch, AnchorIQ automatically creates `screener_cache.db`, `candles_cache.bin`, and `settings.json` locally (excluded from Git because the populated database/cache files exceed GitHub's 100 MB file limit). Use **Download Tracker** / **DB Manager** to sync historical candles.
+
+### Build from Source (Optional)
 ```powershell
 MSBuild.exe EquityAvwapApp.csproj /property:Configuration=Debug /t:Build
 .\bin\Debug\EquityAvwapApp.exe
 ```
-
-On first launch, AnchorIQ creates `screener_cache.db` and `settings.json` locally. Use **Download Tracker** / **DB Manager** to sync NSE master lists and historical candles.
