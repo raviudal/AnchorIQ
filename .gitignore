@@ -1,0 +1,43 @@
+# Visual Studio / MSBuild files
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.useroscs
+*.sln.docstates
+
+# WebView2 User Data Folder
+*.exe.WebView2/
+
+# SQLite database files (cache and trades database)
+*.db
+*.sqlite
+
+# User settings and credentials
+settings.json
+cookies.txt
+fyers_access_token.txt
+
+# Log files
+*.log
+crash_log.txt
+run_log.txt
+
+# Python temporary files
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Sample JSON and scratch files (not required for runtime/build)
+indices_sample.json
+marketwatch_sample.json
+scratch_*.js
+scratch_*.json
+
+# Binary cache and large archives
+*.bin
+*.zip
+*.exe
+*.pdb
+scanner_chart_lwc_backup.html

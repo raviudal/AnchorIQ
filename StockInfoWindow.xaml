@@ -1,0 +1,189 @@
+<Window x:Class="EquityAvwapApp.StockInfoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Stock Information" Height="500" Width="680"
+        WindowStartupLocation="CenterOwner"
+        Background="#1E1E1F" Foreground="#DDDDDD"
+        BorderBrush="#2D2D30" BorderThickness="1">
+    
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Orientation="Vertical" Margin="0,0,0,10">
+            <TextBlock x:Name="TxtTitle" Text="Stock Information" FontSize="18" FontWeight="Bold" Foreground="White"/>
+            <TextBlock x:Name="TxtSubTitle" Text="Fetching data from Yahoo Finance..." FontSize="12" Foreground="#888888"/>
+        </StackPanel>
+
+        <!-- Content Area -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="PnlContent" Orientation="Vertical" Visibility="Collapsed">
+                
+                <!-- Profile Section -->
+                <Border Background="#1A1A1C" CornerRadius="4" Padding="12" Margin="0,0,0,12" BorderBrush="#2D2D30" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="🏢 Corporate Profile" FontSize="13" FontWeight="Bold" Foreground="#007ACC" Margin="0,0,0,6"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Sector: " Foreground="#888888" Margin="0,2,8,2"/>
+                            <TextBlock x:Name="TxtSector" Grid.Row="0" Grid.Column="1" Text="N/A" Foreground="White" Margin="0,2,0,2"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Industry: " Foreground="#888888" Margin="0,2,8,2"/>
+                            <TextBlock x:Name="TxtIndustry" Grid.Row="1" Grid.Column="1" Text="N/A" Foreground="White" Margin="0,2,0,2"/>
+
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Employees: " Foreground="#888888" Margin="0,2,8,2"/>
+                            <TextBlock x:Name="TxtEmployees" Grid.Row="2" Grid.Column="1" Text="N/A" Foreground="White" Margin="0,2,0,2"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Valuation & Trading Summary -->
+                <Border Background="#1A1A1C" CornerRadius="4" Padding="12" Margin="0,0,0,12" BorderBrush="#2D2D30" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="📊 Valuation &amp; Market Data" FontSize="13" FontWeight="Bold" Foreground="#007ACC" Margin="0,0,0,6"/>
+                        <UniformGrid Columns="2">
+                            <StackPanel Margin="0,0,8,0">
+                                <Grid Margin="0,2">
+                                    <TextBlock Text="Market Cap:" Foreground="#888888"/>
+                                    <TextBlock x:Name="TxtMarketCap" Text="N/A" Foreground="White" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Grid Margin="0,2">
+                                    <TextBlock Text="PE Ratio (Trailing):" Foreground="#888888"/>
+                                    <TextBlock x:Name="TxtPeRatio" Text="N/A" Foreground="White" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Grid Margin="0,2">
+                                    <TextBlock Text="Forward PE:" Foreground="#888888"/>
+                                    <TextBlock x:Name="TxtForwardPe" Text="N/A" Foreground="White" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Grid Margin="0,2">
+                                    <TextBlock Text="Dividend Yield:" Foreground="#888888"/>
+                                    <TextBlock x:Name="TxtDividendYield" Text="N/A" Foreground="White" HorizontalAlignment="Right"/>
+                                </Grid>
+                            </StackPanel>
+                            <StackPanel Margin="8,0,0,0">
+                                <Grid Margin="0,2">
+                                    <TextBlock Text="52-Week High:" Foreground="#888888"/>
+                                    <TextBlock x:Name="Txt52WeekHigh" Text="N/A" Foreground="White" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Grid Margin="0,2">
+                                    <TextBlock Text="52-Week Low:" Foreground="#888888"/>
+                                    <TextBlock x:Name="Txt52WeekLow" Text="N/A" Foreground="White" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Grid Margin="0,2">
+                                    <TextBlock Text="Volume:" Foreground="#888888"/>
+                                    <TextBlock x:Name="TxtVolume" Text="N/A" Foreground="White" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Grid Margin="0,2">
+                                    <TextBlock Text="Avg Volume:" Foreground="#888888"/>
+                                    <TextBlock x:Name="TxtAvgVolume" Text="N/A" Foreground="White" HorizontalAlignment="Right"/>
+                                </Grid>
+                            </StackPanel>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Key Financials -->
+                <Border Background="#1A1A1C" CornerRadius="4" Padding="12" Margin="0,0,0,12" BorderBrush="#2D2D30" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="💰 Key Financial Stats" FontSize="13" FontWeight="Bold" Foreground="#007ACC" Margin="0,0,0,6"/>
+                        <UniformGrid Columns="2">
+                            <StackPanel Margin="0,0,8,0">
+                                <Grid Margin="0,2">
+                                    <TextBlock Text="Total Revenue:" Foreground="#888888"/>
+                                    <TextBlock x:Name="TxtRevenue" Text="N/A" Foreground="White" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Grid Margin="0,2">
+                                    <TextBlock Text="Gross Profits:" Foreground="#888888"/>
+                                    <TextBlock x:Name="TxtGrossProfits" Text="N/A" Foreground="White" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Grid Margin="0,2">
+                                    <TextBlock Text="Free Cash Flow:" Foreground="#888888"/>
+                                    <TextBlock x:Name="TxtFcf" Text="N/A" Foreground="White" HorizontalAlignment="Right"/>
+                                </Grid>
+                            </StackPanel>
+                            <StackPanel Margin="8,0,0,0">
+                                <Grid Margin="0,2">
+                                    <TextBlock Text="Total Cash:" Foreground="#888888"/>
+                                    <TextBlock x:Name="TxtCash" Text="N/A" Foreground="White" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Grid Margin="0,2">
+                                    <TextBlock Text="Total Debt:" Foreground="#888888"/>
+                                    <TextBlock x:Name="TxtDebt" Text="N/A" Foreground="White" HorizontalAlignment="Right"/>
+                                </Grid>
+                                <Grid Margin="0,2">
+                                    <TextBlock Text="Recommendation:" Foreground="#888888"/>
+                                    <TextBlock x:Name="TxtRecommendation" Text="N/A" Foreground="White" HorizontalAlignment="Right"/>
+                                </Grid>
+                            </StackPanel>
+                        </UniformGrid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Fundamental Trends (TradingView-style Bar & Margin Trendline) -->
+                <Border Background="#1A1A1C" CornerRadius="4" Padding="12" Margin="0,0,0,12" BorderBrush="#2D2D30" BorderThickness="1">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,8">
+                            <TextBlock Text="📊 Fundamental Trends (Revenue, Net Income &amp; Margin %)" FontSize="13" FontWeight="Bold" Foreground="#007ACC" VerticalAlignment="Center"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <RadioButton x:Name="RbTrendQuarterly" Content="Quarterly" GroupName="TrendPeriod" IsChecked="True" Foreground="White" Margin="0,0,10,0" Checked="TrendPeriod_Changed"/>
+                                <RadioButton x:Name="RbTrendAnnual" Content="Annual" GroupName="TrendPeriod" Foreground="White" Checked="TrendPeriod_Changed"/>
+                            </StackPanel>
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                            <Border Width="10" Height="10" Background="#2962FF" CornerRadius="2" Margin="0,0,4,0"/>
+                            <TextBlock Text="Revenue" Foreground="#CCCCCC" FontSize="11" Margin="0,0,12,0"/>
+                            <Border Width="10" Height="10" Background="#26A69A" CornerRadius="2" Margin="0,0,4,0"/>
+                            <TextBlock Text="Net Income" Foreground="#CCCCCC" FontSize="11" Margin="0,0,12,0"/>
+                            <Border Width="10" Height="2" Background="#FFA726" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                            <TextBlock Text="Net Margin %" Foreground="#FFA726" FontSize="11"/>
+                        </StackPanel>
+                        <Canvas x:Name="FundamentalChartCanvas" Height="190" Background="#131722" ClipToBounds="True" SizeChanged="FundamentalChartCanvas_SizeChanged"/>
+                        <TextBlock x:Name="TxtTrendStatus" Text="" Foreground="#888888" FontSize="11" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Business Summary -->
+                <Border Background="#1A1A1C" CornerRadius="4" Padding="12" Margin="0,0,0,12" BorderBrush="#2D2D30" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="📝 Business Description" FontSize="13" FontWeight="Bold" Foreground="#007ACC" Margin="0,0,0,6"/>
+                        <TextBlock x:Name="TxtDescription" Text="N/A" Foreground="#CCCCCC" TextWrapping="Wrap" LineHeight="18" TextAlignment="Justify"/>
+                    </StackPanel>
+                </Border>
+                
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Loader / Error Message -->
+        <TextBlock x:Name="TxtLoading" Grid.Row="1" Text="Loading company details from Yahoo Finance..." HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13" Foreground="#888888"/>
+
+        <!-- Footer -->
+        <Button x:Name="BtnClose" Grid.Row="2" Content="Close" Width="100" Height="26" Click="BtnClose_Click" IsCancel="True" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button.Resources>
+                <Style TargetType="Button">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="#444447" CornerRadius="3" BorderThickness="0">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Button.Resources>
+        </Button>
+    </Grid>
+</Window>

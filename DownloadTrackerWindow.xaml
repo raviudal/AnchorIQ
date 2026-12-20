@@ -1,0 +1,94 @@
+<Window x:Class="EquityAvwapApp.DownloadTrackerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Daily Downloads &amp; Cache Tracker" Height="480" Width="720"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="{DynamicResource AppBg}" Foreground="{DynamicResource TextFg}">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- Header -->
+            <RowDefinition Height="*"/>    <!-- DataGrid -->
+            <RowDefinition Height="Auto"/> <!-- Progress / Status -->
+            <RowDefinition Height="Auto"/> <!-- Footer Actions -->
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
+            <TextBlock Text="📥 Daily Data Downloads &amp; Sync Tracker" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource ControlFg}"/>
+            <TextBlock Text="Monitors daily startup cache downloads, record counts, and timestamps for NSE market datasets." FontSize="11" Foreground="{DynamicResource TextLabelFg}" Margin="0,2,0,0"/>
+        </StackPanel>
+
+        <!-- DataGrid of Downloaded Files -->
+        <Border Grid.Row="1" Background="{DynamicResource PanelBg}" BorderBrush="{DynamicResource Border}" BorderThickness="1" CornerRadius="4" Margin="0,0,0,12">
+            <DataGrid x:Name="DgDownloads" AutoGenerateColumns="False" IsReadOnly="True" CanUserSortColumns="True"
+                      Background="Transparent" BorderThickness="0" GridLinesVisibility="None" HeadersVisibility="Column"
+                      RowBackground="Transparent" AlternatingRowBackground="#08ffffff" Foreground="{DynamicResource TextFg}"
+                      SelectionMode="Single" SelectionUnit="FullRow">
+                <DataGrid.Resources>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="{DynamicResource HeaderBg}"/>
+                        <Setter Property="Foreground" Value="{DynamicResource TextLabelFg}"/>
+                        <Setter Property="Padding" Value="10,6"/>
+                        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                        <Setter Property="BorderBrush" Value="{DynamicResource Border}"/>
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                    </Style>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="Padding" Value="10,8"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Foreground" Value="{DynamicResource TextFg}"/>
+                    </Style>
+                </DataGrid.Resources>
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Resource Name" Binding="{Binding ResourceName}" Width="220"/>
+                    <DataGridTemplateColumn Header="Status" Width="110">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border CornerRadius="3" Padding="6,2" HorizontalAlignment="Left"
+                                        Background="#1E3A2F" BorderBrush="#2ECC71" BorderThickness="1">
+                                    <TextBlock Text="{Binding Status}" Foreground="#2ECC71" FontSize="11" FontWeight="SemiBold"/>
+                                </Border>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Last Download Time" Binding="{Binding LastDownloadTime}" Width="150"/>
+                    <DataGridTextColumn Header="Records" Binding="{Binding RecordCount, StringFormat={}{0:N0}}" Width="80"/>
+                    <DataGridTemplateColumn Header="Action" Width="100">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="🔄 Refresh" Height="22" Padding="6,0" FontSize="11"
+                                        Background="#333336" Foreground="White" BorderThickness="1" BorderBrush="#555558"
+                                        Click="BtnRefreshSingle_Click" Tag="{Binding ResourceKey}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- Progress and Status -->
+        <StackPanel Grid.Row="2" Margin="0,0,0,12">
+            <ProgressBar x:Name="PbStatus" Height="6" Minimum="0" Maximum="100" Value="0" Visibility="Collapsed"
+                         Foreground="{DynamicResource AccentBg}" Background="#252526" BorderThickness="0" Margin="0,0,0,6"/>
+            <TextBlock x:Name="TbStatusMsg" Text="All daily datasets are verified." FontSize="11" Foreground="{DynamicResource TextLabelFg}"/>
+        </StackPanel>
+
+        <!-- Footer Actions -->
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="BtnRefreshAll" Grid.Column="0" Content="🔄 Refresh All Daily Data" Height="28" Padding="14,0"
+                    Background="{DynamicResource AccentBg}" Foreground="White" FontWeight="SemiBold" BorderThickness="0"
+                    Click="BtnRefreshAll_Click"/>
+
+            <Button Grid.Column="2" Content="Close" Height="28" Width="80"
+                    Background="#333336" Foreground="White" BorderThickness="1" BorderBrush="#555558"
+                    Click="BtnClose_Click"/>
+        </Grid>
+    </Grid>
+</Window>

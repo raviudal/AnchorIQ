@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradingView Advanced Charts - Stock Screener</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #121212;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        #tv_chart_container {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+
+        #debug-status {
+            display: none !important;
+        }
+    </style>
+
+    <!-- Error logger bridge to C# WebView2 -->
+    <script>
+        function sendBridgeLog(level, msg) {
+            try {
+                if (window.chrome && window.chrome.webview) {
+                    window.chrome.webview.postMessage(JSON.stringify({
+                        action: "chart_log",
+                        level: level,
+                        message: msg
+                    }));
+                }
+            } catch(e) {}
+        }
+
+        function safeStringify(arg) {
+            if (arg === null) return "null";
+            if (arg === undefined) return "undefined";
+            if (typeof arg === "object") {
+                try { return JSON.stringify(arg); } catch(e) { return String(arg); }
+            }
+            return String(arg);
+        }
+
+        // Intercept uncaught console errors only to forward to C# (do NOT forward routine info/warn logs)
+        (function() {
+            const origErr = console.error;
+            console.error = function() {
+                try { origErr.apply(console, arguments); } catch(e) {}
+                const msg = Array.from(arguments).map(safeStringify).join(" ");
+                sendBridgeLog("error", msg);
+            };
+        })();
+
+        window.onerror = function(msg, url, line, col, err) {
+            const errStr = "[JS ERROR] " + msg + " (" + url + ":" + line + ")";
+            sendBridgeLog("error", errStr);
+            const dbg = document.getElementById("debug-status");
+            if (dbg) { dbg.style.color = "#ff5252"; dbg.textContent = errStr; }
+        };
+
+        window.onunhandledrejection = function(e) {
+            const errStr = "[PROMISE REJECTION] " + (e.reason ? (e.reason.message || e.reason) : e);
+            sendBridgeLog("error", errStr);
+            const dbg = document.getElementById("debug-status");
+            if (dbg) { dbg.style.color = "#ff5252"; dbg.textContent = errStr; }
+        };
+
+        function hookIframe(iframe) {
+            try {
+                function patchWin(w) {
+                    try {
+                        if (!w || w._bridgeHooked) return;
+                        w._bridgeHooked = true;
+                        const origErr = w.console.error;
+
+                        // Only capture genuine iframe errors, never routine logs/mouse events
+                        w.console.error = function() {
+                            try { origErr.apply(w.console, arguments); } catch(e) {}
+                            sendBridgeLog("error", "[IFRAME ERR] " + Array.from(arguments).map(safeStringify).join(" "));
+                        };
+
+                        w.addEventListener("error", function(e) {
+                            const detail = (e.error && e.error.stack) ? e.error.stack : (e.message + " at " + e.filename + ":" + e.lineno + ":" + e.colno);
+                            sendBridgeLog("error", "[IFRAME ERROR] " + detail);
+                        });
+                        w.addEventListener("unhandledrejection", function(e) {
+                            const detail = (e.reason && e.reason.stack) ? e.reason.stack : (e.reason ? (e.reason.message || e.reason) : e);
+                            sendBridgeLog("error", "[IFRAME REJECTION] " + detail);
+                        });
+                    } catch(e) {}
+                }
+
+                if (iframe.contentWindow) {
+                    patchWin(iframe.contentWindow);
+                }
+                iframe.addEventListener("load", function() {
+                    patchWin(iframe.contentWindow);
+                });
+            } catch(e) {}
+        }
+
+                if (iframe.contentWindow) {
+                    patchWin(iframe.contentWindow);
+                }
+                iframe.addEventListener("load", function() {
+                    patchWin(iframe.contentWindow);
+                });
+            } catch(e) {
+                sendBridgeLog("warn", "hookIframe error: " + e.message);
+            }
+        }
+
+        // MutationObserver to catch iframe creation immediately
+        const iframeObserver = new MutationObserver(function(mutations) {
+            for (const mutation of mutations) {
+                for (const node of mutation.addedNodes) {
+                    if (node && node.tagName === "IFRAME") {
+                        hookIframe(node);
+                    }
+                }
+            }
+        });
+        document.addEventListener("DOMContentLoaded", function() {
+            const container = document.getElementById("tv_chart_container");
+            if (container) {
+                iframeObserver.observe(container, { childList: true, subtree: true });
+            }
+        });
+    </script>
+
+    <!-- TradingView Advanced Charting Library (v29.5.0 Standalone) -->
+    <script src="charting_library/charting_library.standalone.js"></script>
+    <script>
+        if (typeof TradingView === 'undefined') {
+            document.write('<script src="charting_library.standalone.js"><\/script>');
+        }
+    </script>
+</head>
+<body>
+    <div id="tv_chart_container"></div>
+    <div id="debug-status">Initializing TradingView...</div>
+
+    <script>
+        // State variables
+        let tvWidget = null;
+        let isChartReady = false;
+        let currentSymbol = "HDFCBANK";
+        let currentResolution = "D";
+        let cachedBars = [];
+        let cachedBarsResolution = "D";
+        let cachedBarsSymbol = "HDFCBANK";
+        let pendingGetBarsRequest = null;
+        const realtimeSubscribers = {};
+        let activePositionLine = null;
+        let activeStopLossLine = null;
+        let activeTargetLine = null;
+        let activeAvwapShapeIds = [];
+        let cachedAvwaps = [];
+        let showAvwapState = true;
+        let currentTheme = "dark";
+        let pendingPayload = null;
+        let autoSaveTimer = null;
+        let ignoreNextIntervalChange = false;
+
+        // Compare & Symbol Search state
+        const compareBarsCache = {};
+        const pendingCompareBarsRequests = {};
+        let compareReqCounter = 0;
+        const pendingSearchRequests = {};
+        let searchReqCounter = 0;
+
+        // In-memory cache of chart & tool settings loaded from SQLite
+        const localSettings = (window.__INITIAL_CHART_SETTINGS__ && typeof window.__INITIAL_CHART_SETTINGS__ === "object") 
+            ? Object.assign({}, window.__INITIAL_CHART_SETTINGS__) 
+            : {};
+
+        // Merge with localStorage if available
+        try {
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && k.startsWith("tv_s_")) {
+                    const rawKey = k.substring(5);
+                    if (!(rawKey in localSettings)) {
+                        localSettings[rawKey] = localStorage.getItem(k);
+                    }
+                }
+            }
+        } catch(e) {}
+
+        const settingsAdapter = {
+            initialSettings: localSettings,
+            setValue: function(key, value) {
+                localSettings[key] = String(value);
+                try { localStorage.setItem("tv_s_" + key, String(value)); } catch(e) {}
+                if (window.chrome && window.chrome.webview) {
+                    window.chrome.webview.postMessage(JSON.stringify({
+                        action: "save_setting",
+                        key: key,
+                        value: String(value)
+                    }));
+                }
+            },
+            removeValue: function(key) {
+                delete localSettings[key];
+                try { localStorage.removeItem("tv_s_" + key); } catch(e) {}
+                if (window.chrome && window.chrome.webview) {
+                    window.chrome.webview.postMessage(JSON.stringify({
+                        action: "remove_setting",
+                        key: key
+                    }));
+                }
+            }
+        };
+
+        function debouncedSaveChartState() {
+            if (autoSaveTimer) clearTimeout(autoSaveTimer);
+            autoSaveTimer = setTimeout(function() {
+                saveCurrentChartState();
+            }, 2500);
+        }
+
+        function saveCurrentChartState() {
+            if (!tvWidget || !isChartReady) return;
+            try {
+                tvWidget.save(function(state) {
+                    if (!state) return;
+                    const stateJson = JSON.stringify(state);
+                    console.log("[TV Advanced Chart] Saving chart state to SQLite for " + currentSymbol + " (size: " + stateJson.length + " chars)");
+                    if (window.chrome && window.chrome.webview) {
+                        window.chrome.webview.postMessage(JSON.stringify({
+                            action: "save_chart_state",
+                            symbol: currentSymbol,
+                            state: stateJson
+                        }));
+                    }
+                });
+            } catch(e) {
+                console.warn("[TV Advanced Chart] saveCurrentChartState error: " + e.message);
+            }
+        }
+        window.saveCurrentChartState = saveCurrentChartState;
+
+        window.addEventListener("beforeunload", saveCurrentChartState);
+        window.addEventListener("pagehide", saveCurrentChartState);
+
+        function logMsg(msg) {
+            console.log("[TV Advanced Chart] " + msg);
+        }
+
+        // Resolution converter
+        function normalizeResolution(tf) {
+            if (!tf) return "D";
+            const upper = tf.toUpperCase().trim();
+            if (upper === "15M" || upper === "15") return "15";
+            if (upper === "1H" || upper === "60") return "60";
+            if (upper === "3H" || upper === "180" || upper === "240" || upper === "4H") return "180";
+            if (upper === "D" || upper === "1D") return "D";
+            if (upper === "W" || upper === "1W") return "W";
+            if (upper === "M" || upper === "1M") return "M";
+            return "D";
+        }
+
+        // Format bars ensuring strictly ascending unique timestamps and UTC midnight for DWM
+        function formatBarsForResolution(bars, res) {
+            if (!bars || bars.length === 0) return [];
+            const norm = normalizeResolution(res);
+            const isDwm = (norm === "D" || norm === "W" || norm === "M");
+            const seen = new Map();
+            const sorted = bars.slice().sort((a, b) => a.time - b.time);
+
+            for (const b of sorted) {
+                let timeMs = b.time > 10000000000 ? Number(b.time) : Number(b.time) * 1000;
+                if (isDwm) {
+                    const d = new Date(timeMs);
+                    timeMs = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+                }
+
+                if (!seen.has(timeMs)) {
+                    seen.set(timeMs, {
+                        time: timeMs,
+                        open: Number(b.open),
+                        high: Number(b.high),
+                        low: Number(b.low),
+                        close: Number(b.close),
+                        volume: Number(b.volume || 0)
+                    });
+                } else {
+                    const existing = seen.get(timeMs);
+                    existing.high = Math.max(existing.high, Number(b.high));
+                    existing.low = Math.min(existing.low, Number(b.low));
+                    existing.close = Number(b.close);
+                    existing.volume += Number(b.volume || 0);
+                }
+            }
+            return Array.from(seen.values()).sort((a, b) => a.time - b.time);
+        }
+
+        // Custom Datafeed Implementation for TradingView JS API
+        const datafeed = {
+            onReady: function(callback) {
+                logMsg("datafeed.onReady called");
+                setTimeout(function() {
+                    callback({
+                        supports_search: true,
+                        supports_group_request: false,
+                        supports_marks: false,
+                        supports_timescale_marks: false,
+                        supports_time: true,
+                        supported_resolutions: ["15", "60", "180", "D", "W", "M"]
+                    });
+                }, 0);
+            },
+
+            searchSymbols: function(userInput, exchange, symbolType, onResultReadyCallback) {
+                logMsg("datafeed.searchSymbols: query='" + userInput + "', exchange='" + exchange + "', type='" + symbolType + "'");
+                try {
+                    const reqId = "srch_" + Date.now() + "_" + (++searchReqCounter);
+                    const timer = setTimeout(function() {
+                        logMsg("searchSymbols timeout for reqId=" + reqId);
+                        if (pendingSearchRequests[reqId]) {
+                            const cb = pendingSearchRequests[reqId];
+                            delete pendingSearchRequests[reqId];
+                            cb([]);
+                        }
+                    }, 8000);
+
+                    pendingSearchRequests[reqId] = function(results) {
+                        clearTimeout(timer);
+                        onResultReadyCallback(results || []);
+                    };
+
+                    if (window.chrome && window.chrome.webview) {
+                        window.chrome.webview.postMessage(JSON.stringify({
+                            action: "search_symbols",
+                            requestId: reqId,
+                            query: userInput || "",
+                            exchange: exchange || "",
+                            symbolType: symbolType || ""
+                        }));
+                    } else {
+                        onResultReadyCallback([]);
+                    }
+                } catch (err) {
+                    logMsg("Error in searchSymbols: " + err.message);
+                    onResultReadyCallback([]);
+                }
+            },
+
+            resolveSymbol: function(symbolName, onSymbolResolvedCallback, onResolveErrorCallback) {
+                logMsg("datafeed.resolveSymbol: " + symbolName);
+                setTimeout(function() {
+                    let clean = (symbolName || "").trim();
+                    if (clean.includes(":")) {
+                        clean = clean.split(":")[1].trim();
+                    }
+                    clean = clean.replace(/\.NS$/i, "").toUpperCase();
+                    const isIndianIndex = clean.startsWith("NIFTY") || clean === "BANKNIFTY" || clean === "FINNIFTY" || clean === "SENSEX" || clean === "INDIAVIX";
+                    const isMacro = !isIndianIndex && (clean.startsWith("^") || clean.includes("=") || clean.includes("-") ||
+                        ["VT", "ACWI", "NASDAQ", "SP500", "SNP500", "DOW", "RUSSELL", "NIKKEI", "HANGSENG", "DAX", "FTSE", "DXY", "US10Y", "USDINR", "BRENT", "WTICRUDE", "GOLD", "SILVER", "COPPER", "VIX"].includes(clean));
+                    const isIndex = isMacro || isIndianIndex;
+                    const session = isMacro ? "24x7" : "0915-1530";
+                    const exchange = isMacro ? "GLOBAL" : "NSE";
+
+                    const symbolInfo = {
+                        name: clean,
+                        full_name: (isMacro ? "GLOBAL:" : "NSE:") + clean,
+                        description: clean + (isMacro ? " (Global Macro)" : (isIndex ? " (Index)" : " (NSE)")),
+                        type: isIndex ? "index" : "stock",
+                        session: session,
+                        timezone: "Asia/Kolkata",
+                        ticker: clean,
+                        exchange: exchange,
+                        listed_exchange: exchange,
+                        format: "price",
+                        minmov: 1,
+                        pricescale: (clean === "COPPER" || clean === "HG=F" || clean === "US10Y" || clean === "^TNX") ? 1000 : 100,
+                        has_intraday: true,
+                        has_daily: true,
+                        has_weekly_and_monthly: true,
+                        supported_resolutions: ["15", "60", "180", "D", "W", "M"],
+                        volume_precision: 0,
+                        data_status: "streaming",
+                        visible_plots_set: "ohlcv"
+                    };
+                    onSymbolResolvedCallback(symbolInfo);
+                }, 0);
+            },
+
+            getBars: function(symbolInfo, resolution, periodParams, onHistoryCallback, onErrorCallback) {
+                try {
+                    const { from, to, firstDataRequest } = periodParams;
+                    const normRes = normalizeResolution(resolution);
+                    const reqSym = (symbolInfo.name || "").replace(/\.NS$/i, "").replace(/.*:/, "").trim().toUpperCase();
+
+                    // Detect if this request is for the main chart series
+                    let activeChartSym = "";
+                    try {
+                        if (tvWidget && typeof tvWidget.activeChart === "function") {
+                            activeChartSym = (tvWidget.activeChart().symbol() || "").trim();
+                            if (activeChartSym.includes(":")) {
+                                activeChartSym = activeChartSym.split(":")[1].trim();
+                            }
+                            activeChartSym = activeChartSym.replace(/\.NS$/i, "").toUpperCase();
+                        }
+                    } catch (e) {}
+
+                    const currentSymUpper = (currentSymbol || "").replace(/\.NS$/i, "").replace(/.*:/, "").trim().toUpperCase();
+                    const cachedSymUpper = (cachedBarsSymbol || "").replace(/\.NS$/i, "").replace(/.*:/, "").trim().toUpperCase();
+
+                    const isMain = (!activeChartSym || 
+                                    reqSym === activeChartSym || 
+                                    reqSym === cachedSymUpper || 
+                                    reqSym === currentSymUpper);
+
+                    logMsg("datafeed.getBars: " + reqSym + " (" + normRes + "), isMain=" + isMain + ", activeChartSym=" + activeChartSym + ", first=" + firstDataRequest);
+
+                    if (!firstDataRequest) {
+                        onHistoryCallback([], { noData: true });
+                        return;
+                    }
+
+                    if (isMain) {
+                        currentSymbol = reqSym;
+
+                        // Check if cached bars match requested symbol and resolution
+                        const isMatch = (cachedBars && cachedBars.length > 0 && 
+                                         cachedBarsResolution === normRes && 
+                                         cachedSymUpper === reqSym);
+
+                        if (isMatch) {
+                            const formatted = formatBarsForResolution(cachedBars, normRes);
+                            logMsg("datafeed.getBars main cache hit: returning " + formatted.length + " bars for " + reqSym + " (" + normRes + ")");
+                            onHistoryCallback(formatted, { noData: formatted.length === 0 });
+                            return;
+                        }
+
+                        // Main series cache miss: request fresh bars for main series
+                        logMsg("datafeed.getBars main cache miss: requested " + reqSym + " (" + normRes + ") but cached is " + cachedBarsSymbol + " (" + cachedBarsResolution + "). Requesting from C#...");
+                        if (pendingGetBarsRequest && pendingGetBarsRequest.timer) {
+                            clearTimeout(pendingGetBarsRequest.timer);
+                        }
+                        const timer = setTimeout(function() {
+                            logMsg("datafeed.getBars timeout waiting for C# bars: " + reqSym + " (" + normRes + ")");
+                            if (pendingGetBarsRequest) {
+                                pendingGetBarsRequest.onHistoryCallback([], { noData: true });
+                                pendingGetBarsRequest = null;
+                            }
+                        }, 15000);
+
+                        pendingGetBarsRequest = {
+                            symbol: reqSym,
+                            resolution: normRes,
+                            onHistoryCallback: onHistoryCallback,
+                            onErrorCallback: onErrorCallback,
+                            timer: timer
+                        };
+
+                        if (window.chrome && window.chrome.webview) {
+                            window.chrome.webview.postMessage(JSON.stringify({
+                                action: "request_bars",
+                                symbol: reqSym,
+                                resolution: normRes
+                            }));
+                        }
+                        return;
+                    }
+
+                    // Secondary / comparison symbol
+                    const compareCacheKey = reqSym + "_" + normRes;
+                    if (compareBarsCache[compareCacheKey] && compareBarsCache[compareCacheKey].length > 0) {
+                        logMsg("datafeed.getBars compare cache hit: returning " + compareBarsCache[compareCacheKey].length + " bars for " + reqSym);
+                        onHistoryCallback(compareBarsCache[compareCacheKey], { noData: false });
+                        return;
+                    }
+
+                    logMsg("datafeed.getBars compare series: requesting " + reqSym + " (" + normRes + ") from C#...");
+                    const reqId = "cmp_" + Date.now() + "_" + (++compareReqCounter);
+                    const timer = setTimeout(function() {
+                        logMsg("datafeed.getBars compare timeout for " + reqSym + " (id=" + reqId + ")");
+                        if (pendingCompareBarsRequests[reqId]) {
+                            const cb = pendingCompareBarsRequests[reqId].onHistoryCallback;
+                            delete pendingCompareBarsRequests[reqId];
+                            cb([], { noData: true });
+                        }
+                    }, 15000);
+
+                    pendingCompareBarsRequests[reqId] = {
+                        symbol: reqSym,
+                        resolution: normRes,
+                        onHistoryCallback: onHistoryCallback,
+                        onErrorCallback: onErrorCallback,
+                        timer: timer
+                    };
+
+                    if (window.chrome && window.chrome.webview) {
+                        window.chrome.webview.postMessage(JSON.stringify({
+                            action: "get_compare_bars",
+                            requestId: reqId,
+                            symbol: reqSym,
+                            resolution: normRes
+                        }));
+                    }
+                } catch (err) {
+                    logMsg("Error in getBars: " + err.message);
+                    onHistoryCallback([], { noData: true });
+                }
+            },
+
+            subscribeBars: function(symbolInfo, resolution, onRealtimeCallback, subscriberUID, onResetCacheNeededCallback) {
+                realtimeSubscribers[subscriberUID] = {
+                    symbol: symbolInfo.name,
+                    resolution: resolution,
+                    callback: onRealtimeCallback
+                };
+                logMsg("🟢 Subscribed real-time: " + symbolInfo.name + " (" + resolution + ")");
+            },
+
+            unsubscribeBars: function(subscriberUID) {
+                delete realtimeSubscribers[subscriberUID];
+            }
+        };
+
+        // Initialize TradingView Widget
+        function initWidget(symbolName, resolution) {
+            currentSymbol = symbolName || "HDFCBANK";
+            currentResolution = normalizeResolution(resolution);
+
+            logMsg("Creating TradingView widget for " + currentSymbol + " (" + currentResolution + ")");
+
+            let initialSavedData = null;
+            if (window.__INITIAL_CHART_STATE__) {
+                try {
+                    initialSavedData = typeof window.__INITIAL_CHART_STATE__ === "string"
+                        ? JSON.parse(window.__INITIAL_CHART_STATE__)
+                        : window.__INITIAL_CHART_STATE__;
+                    logMsg("Restoring initial chart layout state from SQLite (panes: " + 
+                        (initialSavedData.charts && initialSavedData.charts[0] && initialSavedData.charts[0].panes ? initialSavedData.charts[0].panes.length : 0) + ")");
+                } catch(e) {
+                    logMsg("Failed to parse initial saved state: " + e.message);
+                }
+            }
+
+            const widgetOptions = {
+                container: "tv_chart_container",
+                library_path: "charting_library/",
+                symbol: currentSymbol,
+                interval: currentResolution,
+                timezone: "Asia/Kolkata",
+                theme: currentTheme,
+                locale: "en",
+                autosize: true,
+                fullscreen: false,
+                datafeed: datafeed,
+                debug: true,
+                settings_adapter: settingsAdapter,
+                saved_data: initialSavedData || undefined,
+                enabled_features: [
+                    "property_pages",
+                    "use_localstorage_for_settings",
+                    "save_chart_properties_to_local_storage",
+                    "items_favoriting",
+                    "drawing_templates",
+                    "side_toolbar_in_fullscreen_mode",
+                    "header_in_fullscreen_mode",
+                    "chart_style_hilo_last_price",
+                    "legend_last_day_change",
+                    "seconds_resolution"
+                ],
+                disabled_features: [
+                    "study_templates",
+                    "header_saveload",
+                    "snapshot_trading_drawings",
+                    "show_trading_notifications_history",
+                    "order_panel",
+                    "trading_notifications",
+                    "trading_account_manager",
+                    "open_account_manager",
+                    "right_toolbar",
+                    "show_object_tree",
+                    "keep_object_tree_widget_in_right_toolbar",
+                    "widgetbar_tabs"
+                ],
+                widgetbar: {
+                    details: false,
+                    watchlist: false,
+                    news: false,
+                    datawindow: false
+                },
+                time_frames: [
+                    { text: "1D", resolution: "5", description: "1 Day" },
+                    { text: "5D", resolution: "60", description: "5 Days" },
+                    { text: "1M", resolution: "240", description: "1 Month" },
+                    { text: "3M", resolution: "D", description: "3 Months" },
+                    { text: "6M", resolution: "D", description: "6 Months" },
+                    { text: "1Y", resolution: "D", description: "1 Year" },
+                    { text: "5Y", resolution: "W", description: "5 Years" },
+                    { text: "10Y", resolution: "M", description: "10 Years" }
+                ],
+                favorites: {
+                    intervals: ["15", "60", "180", "D", "W", "M"]
+                },
+                loading_screen: {
+                    backgroundColor: currentTheme === "dark" ? "#121212" : "#ffffff",
+                    foregroundColor: "#2196F3"
+                }
+            };
+
+            try {
+                tvWidget = new TradingView.widget(widgetOptions);
+                logMsg("TradingView.widget constructor returned successfully");
+
+                tvWidget.onChartReady(function() {
+                    isChartReady = true;
+                    logMsg("TradingView Advanced Chart is ready!");
+
+                    try {
+                        tvWidget.subscribe("onAutoSaveNeeded", function() {
+                            debouncedSaveChartState();
+                        });
+                        logMsg("Subscribed to onAutoSaveNeeded delegate");
+                    } catch(e) {
+                        logMsg("Failed to subscribe to onAutoSaveNeeded: " + e.message);
+                    }
+
+                    try {
+                        const chart = tvWidget.activeChart();
+                        if (chart && chart.onDataLoaded) {
+                            chart.onDataLoaded().subscribe(null, function() {
+                                logMsg("chart.onDataLoaded fired -> scheduling AVWAP render");
+                                scheduleRenderAvwaps(80);
+                            });
+                            logMsg("Subscribed to onDataLoaded");
+                        }
+                    } catch(e) {
+                        logMsg("Failed to subscribe to onDataLoaded: " + e.message);
+                    }
+
+                    try {
+                        tvWidget.activeChart().onIntervalChanged().subscribe(null, function(interval) {
+                            logMsg("TradingView onIntervalChanged fired: " + interval);
+                            if (ignoreNextIntervalChange) {
+                                ignoreNextIntervalChange = false;
+                                return;
+                            }
+                            const norm = normalizeResolution(interval);
+                            if (norm === currentResolution) return;
+                            currentResolution = norm;
+                            if (window.chrome && window.chrome.webview) {
+                                window.chrome.webview.postMessage(JSON.stringify({
+                                    action: "timeframe_changed",
+                                    symbol: currentSymbol,
+                                    interval: interval
+                                }));
+                            }
+                        });
+                        logMsg("Subscribed to onIntervalChanged");
+                    } catch(e) {
+                        logMsg("Failed to subscribe to onIntervalChanged: " + e.message);
+                    }
+
+                    try {
+                        const chart = tvWidget.activeChart();
+                        if (chart && chart.onSymbolChanged) {
+                            chart.onSymbolChanged().subscribe(null, function(symbolData) {
+                                let newSym = "";
+                                if (typeof symbolData === "string") {
+                                    newSym = symbolData;
+                                } else if (symbolData && symbolData.name) {
+                                    newSym = symbolData.name;
+                                } else if (symbolData && symbolData.ticker) {
+                                    newSym = symbolData.ticker;
+                                }
+                                if (newSym.includes(":")) newSym = newSym.split(":")[1];
+                                newSym = newSym.replace(/\.NS$/i, "").trim().toUpperCase();
+                                logMsg("TradingView onSymbolChanged fired: " + newSym);
+                                if (!newSym) return;
+
+                                if (newSym !== (currentSymbol || "").toUpperCase()) {
+                                    currentSymbol = newSym;
+                                    if (window.chrome && window.chrome.webview) {
+                                        window.chrome.webview.postMessage(JSON.stringify({
+                                            action: "symbol_changed",
+                                            symbol: newSym,
+                                            resolution: currentResolution
+                                        }));
+                                    }
+                                }
+                            });
+                            logMsg("Subscribed to onSymbolChanged");
+                        }
+                    } catch(e) {
+                        logMsg("Failed to subscribe to onSymbolChanged: " + e.message);
+                    }
+
+                    const dbg = document.getElementById("debug-status");
+                    if (dbg) {
+                        setTimeout(function() { dbg.style.display = "none"; }, 1500);
+                    }
+
+                    if (pendingPayload) {
+                        const payload = pendingPayload;
+                        pendingPayload = null;
+                        applyPayloadToChart(payload);
+                    } else if (cachedBars && cachedBars.length > 0) {
+                        try {
+                            const chart = tvWidget.activeChart();
+                            if (chart) {
+                                chart.resetData();
+                            }
+                        } catch(e) {
+                            logMsg("chart.resetData error: " + e.message);
+                        }
+                    }
+                });
+            } catch(e) {
+                logMsg("Failed to construct TradingView.widget: " + e.message);
+            }
+        }
+
+        // Apply trade lines (Entry, Stop Loss, Target)
+        function applyTradeLines(entryPrice, stopLoss, targetPrice) {
+            if (!isChartReady || !tvWidget) return;
+            try {
+                const chart = tvWidget.activeChart();
+                if (!chart) return;
+
+                // 1. Remove previous lines if they exist
+                if (activePositionLine && typeof activePositionLine.remove === "function") {
+                    try { activePositionLine.remove(); } catch(e) {}
+                    activePositionLine = null;
+                }
+                if (activeStopLossLine && typeof activeStopLossLine.remove === "function") {
+                    try { activeStopLossLine.remove(); } catch(e) {}
+                    activeStopLossLine = null;
+                }
+                if (activeTargetLine && typeof activeTargetLine.remove === "function") {
+                    try { activeTargetLine.remove(); } catch(e) {}
+                    activeTargetLine = null;
+                }
+
+                // 2. Draw Entry Position Line
+                if (entryPrice && entryPrice > 0 && typeof chart.createPositionLine === "function") {
+                    activePositionLine = chart.createPositionLine();
+                    activePositionLine
+                        .setText("ENTRY: " + Number(entryPrice).toFixed(2))
+                        .setPrice(Number(entryPrice))
+                        .setLineColor("#2196F3")
+                        .setBodyBorderColor("#2196F3")
+                        .setBodyBackgroundColor("#2196F3")
+                        .setBodyTextColor("#FFFFFF")
+                        .setQuantity("");
+                }
+
+                // 3. Draw Stop Loss Order Line
+                if (stopLoss && stopLoss > 0 && typeof chart.createOrderLine === "function") {
+                    activeStopLossLine = chart.createOrderLine();
+                    activeStopLossLine
+                        .setText("SL: " + Number(stopLoss).toFixed(2))
+                        .setPrice(Number(stopLoss))
+                        .setLineColor("#EF5350")
+                        .setBodyBorderColor("#EF5350")
+                        .setBodyBackgroundColor("#EF5350")
+                        .setBodyTextColor("#FFFFFF")
+                        .setQuantity("");
+                }
+
+                // 4. Draw Target Order Line
+                if (targetPrice && targetPrice > 0 && typeof chart.createOrderLine === "function") {
+                    activeTargetLine = chart.createOrderLine();
+                    activeTargetLine
+                        .setText("TARGET: " + Number(targetPrice).toFixed(2))
+                        .setPrice(Number(targetPrice))
+                        .setLineColor("#26A69A")
+                        .setBodyBorderColor("#26A69A")
+                        .setBodyBackgroundColor("#26A69A")
+                        .setBodyTextColor("#FFFFFF")
+                        .setQuantity("");
+                }
+            } catch (e) {
+                logMsg("Error applying trade lines: " + e.message);
+            }
+        }
+
+        // AVWAP Cloud Shapes Management
+        let renderAvwapSeq = 0;
+
+        function clearAvwapShapes() {
+            if (!tvWidget || !isChartReady) return;
+            try {
+                const chart = tvWidget.activeChart();
+                if (!chart) return;
+                for (let i = 0; i < activeAvwapShapeIds.length; i++) {
+                    try {
+                        chart.removeEntity(activeAvwapShapeIds[i]);
+                    } catch(e) {}
+                }
+            } catch(e) {}
+            activeAvwapShapeIds = [];
+        }
+
+        function scheduleRenderAvwaps(delayMs) {
+            const seq = ++renderAvwapSeq;
+            setTimeout(function() {
+                if (seq === renderAvwapSeq) {
+                    executeRenderAvwaps(seq);
+                }
+            }, delayMs !== undefined ? delayMs : 120);
+        }
+
+        async function executeRenderAvwaps(seq) {
+            if (!tvWidget || !isChartReady) return;
+            if (seq !== renderAvwapSeq) return;
+
+            if (!showAvwapState || !cachedAvwaps || cachedAvwaps.length === 0) {
+                clearAvwapShapes();
+                return;
+            }
+
+            try {
+                const chart = tvWidget.activeChart();
+                if (!chart) return;
+
+                // Check if timeScale is ready and has bars
+                let timeScaleEmpty = true;
+                try {
+                    const model = chart.chartModel ? chart.chartModel() : (chart._chartWidget ? chart._chartWidget.model().model() : null);
+                    if (model && model.timeScale && !model.timeScale().isEmpty()) {
+                        timeScaleEmpty = false;
+                    }
+                } catch(e) {}
+
+                if (timeScaleEmpty) {
+                    logMsg("timeScale is empty, deferring executeRenderAvwaps...");
+                    try {
+                        chart.dataReady(function() {
+                            scheduleRenderAvwaps(80);
+                        });
+                    } catch(e) {}
+                    setTimeout(function() {
+                        if (seq === renderAvwapSeq) {
+                            executeRenderAvwaps(seq);
+                        }
+                    }, 300);
+                    return;
+                }
+
+                // Clear previous shapes cleanly before building new ones
+                clearAvwapShapes();
+                if (seq !== renderAvwapSeq) return;
+
+                const isDwm = (currentResolution === "D" || currentResolution === "W" || currentResolution === "M");
+
+                // Create shapes in parallel batches of 20 for instant rendering while keeping seq cancellation safe
+                const batchSize = 20;
+                const preparedShapes = [];
+                for (let i = 0; i < cachedAvwaps.length; i++) {
+                    const item = cachedAvwaps[i];
+                    if (!item.points || item.points.length < 2) continue;
+
+                    const rawPoints = item.points.slice().sort(function(a, b) {
+                        return Number(a.time) - Number(b.time);
+                    });
+
+                    const pts = [];
+                    let lastTime = -1;
+                    for (let j = 0; j < rawPoints.length; j++) {
+                        const pt = rawPoints[j];
+                        let tSec = pt.time > 10000000000 ? Math.floor(pt.time / 1000) : Number(pt.time);
+                        if (isDwm) {
+                            const d = new Date(tSec * 1000);
+                            tSec = Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 1000);
+                        }
+                        if (tSec > lastTime) {
+                            pts.push({ time: tSec, price: Number(pt.value) });
+                            lastTime = tSec;
+                        } else if (pts.length > 0 && tSec === lastTime) {
+                            pts[pts.length - 1].price = Number(pt.value);
+                        }
+                    }
+                    if (pts.length < 2) continue;
+
+                    preparedShapes.push({
+                        pts: pts,
+                        color: item.color || "rgba(0, 229, 255, 0.55)",
+                        width: Number(item.lineWidth || 1.0),
+                        name: item.name
+                    });
+                }
+
+                for (let b = 0; b < preparedShapes.length; b += batchSize) {
+                    if (seq !== renderAvwapSeq) {
+                        clearAvwapShapes();
+                        return;
+                    }
+                    const slice = preparedShapes.slice(b, b + batchSize);
+                    const ids = await Promise.all(slice.map(function(s) {
+                        return chart.createMultipointShape(s.pts, {
+                            shape: "path",
+                            lock: true,
+                            disableSelection: true,
+                            disableSave: true,
+                            disableUndo: true,
+                            showInObjectsTree: false,
+                            zOrder: "bottom",
+                            filled: false,
+                            overrides: {
+                                "lineColor": s.color,
+                                "lineWidth": s.width,
+                                "lineStyle": 0,
+                                "leftEnd": 0,
+                                "rightEnd": 0,
+                                "filled": false,
+                                "linetoolpath.lineColor": s.color,
+                                "linetoolpath.lineWidth": s.width,
+                                "linetoolpath.lineStyle": 0,
+                                "linetoolpath.leftEnd": 0,
+                                "linetoolpath.rightEnd": 0,
+                                "linetoolpath.filled": false
+                            }
+                        }).catch(function(err) {
+                            console.warn("[AVWAP] Path create error for " + s.name + ":", err);
+                            return null;
+                        });
+                    }));
+                    for (let k = 0; k < ids.length; k++) {
+                        if (ids[k]) activeAvwapShapeIds.push(ids[k]);
+                    }
+                }
+
+                logMsg("Rendered " + activeAvwapShapeIds.length + " AVWAP cloud lines on TradingView chart.");
+            } catch(e) {
+                logMsg("executeRenderAvwaps error: " + e.message);
+            }
+        }
+
+        // Apply incoming payload from C# MainWindow
+        function applyPayloadToChart(data) {
+            if (!data) return;
+
+            let symbol = data.stock || "HDFCBANK";
+            let tf = "D";
+            if (data.title) {
+                const match = data.title.match(/^(.*?)\s*\((.*?)\)/);
+                if (match) {
+                    symbol = match[1].trim();
+                    tf = match[2].trim();
+                } else {
+                    symbol = data.title.split(" ")[0];
+                }
+            }
+            if (data.stock) {
+                symbol = data.stock;
+            }
+
+            const targetResolution = normalizeResolution(tf);
+            const isSameSeries = (cachedBarsSymbol === symbol && cachedBarsResolution === targetResolution && cachedBars && data.candles && cachedBars.length === data.candles.length);
+            cachedBars = data.candles || [];
+            cachedBarsResolution = targetResolution;
+            cachedBarsSymbol = symbol;
+
+            cachedAvwaps = data.avwaps || [];
+            if (data.showAvwap !== undefined) {
+                showAvwapState = Boolean(data.showAvwap);
+            }
+
+            logMsg("Applying payload for " + symbol + " (" + targetResolution + ") with " + cachedBars.length + " bars, " + cachedAvwaps.length + " AVWAP lines");
+
+            // Schedule background save before switching symbol (never block chart switch)
+            if (currentSymbol && currentSymbol !== symbol) {
+                debouncedSaveChartState();
+            }
+            currentSymbol = symbol;
+            currentResolution = targetResolution;
+
+            // If a getBars request is pending for this symbol and resolution, resolve it!
+            if (pendingGetBarsRequest) {
+                const req = pendingGetBarsRequest;
+                pendingGetBarsRequest = null;
+                if (req.timer) clearTimeout(req.timer);
+
+                logMsg("Resolving pending getBars request for " + symbol + " (" + targetResolution + ")");
+                const formatted = formatBarsForResolution(cachedBars, targetResolution);
+                try {
+                    req.onHistoryCallback(formatted, { noData: formatted.length === 0 });
+                } catch(e) {
+                    logMsg("pending onHistoryCallback error: " + e.message);
+                }
+                applyTradeLines(data.entryPrice, data.stopLoss, data.target);
+                scheduleRenderAvwaps(150);
+                return;
+            }
+
+            if (!tvWidget) {
+                pendingPayload = data;
+                initWidget(symbol, targetResolution);
+                return;
+            }
+
+            if (!isChartReady) {
+                pendingPayload = data;
+                return;
+            }
+
+            try {
+                const chart = tvWidget.activeChart();
+                if (chart) {
+                    if (chart.symbol() !== symbol || chart.resolution() !== targetResolution) {
+                        ignoreNextIntervalChange = true;
+                        chart.setSymbol(symbol, targetResolution, function() {
+                            logMsg("Symbol switched to " + symbol + " (" + targetResolution + ")");
+                            applyTradeLines(data.entryPrice, data.stopLoss, data.target);
+                            if (showAvwapState && cachedAvwaps.length > 0) scheduleRenderAvwaps(30);
+                        });
+                    } else if (isSameSeries) {
+                        // Same symbol, resolution, and bar count (e.g., Anchor Date Range or Lookback Days changed):
+                        // Re-render AVWAP shapes directly without resetting the chart datafeed!
+                        applyTradeLines(data.entryPrice, data.stopLoss, data.target);
+                        if (showAvwapState && cachedAvwaps.length > 0) scheduleRenderAvwaps(30);
+                    } else {
+                        chart.resetData();
+                        applyTradeLines(data.entryPrice, data.stopLoss, data.target);
+                        if (showAvwapState && cachedAvwaps.length > 0) scheduleRenderAvwaps(30);
+                    }
+                }
+            } catch (err) {
+                logMsg("applyPayloadToChart error: " + err.message);
+            }
+        }
+
+        // Public bridge API called by C# (MainWindow.xaml.cs)
+        window.updateUnderlyingChart = function(data) {
+            logMsg("updateUnderlyingChart called");
+            applyPayloadToChart(data);
+        };
+
+        window.updateAvwapsOnly = function(avwaps, showAvwap) {
+            cachedAvwaps = avwaps || [];
+            if (showAvwap !== undefined) {
+                showAvwapState = Boolean(showAvwap);
+            }
+            clearAvwapShapes();
+            scheduleRenderAvwaps(0);
+        };
+
+        window.updateLastCandle = function(payload) {
+            if (!payload || !payload.candle) return;
+            const targetSym = payload.stock ? String(payload.stock).trim().toUpperCase() : "";
+            const curSym = currentSymbol ? String(currentSymbol).trim().toUpperCase() : "";
+            if (targetSym && curSym && targetSym !== curSym) return;
+
+            const c = payload.candle;
+            const norm = currentResolution;
+            const isDwm = (norm === "D" || norm === "W" || norm === "M");
+
+            let timeMs = c.time > 10000000000 ? Number(c.time) : Number(c.time) * 1000;
+            if (isDwm) {
+                const d = new Date(timeMs);
+                timeMs = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+            }
+
+            const updatedBar = {
+                time: timeMs,
+                open: Number(c.open),
+                high: Number(c.high),
+                low: Number(c.low),
+                close: Number(c.close),
+                volume: Number(c.volume || 0)
+            };
+
+            // Update in cached bars
+            if (cachedBars && cachedBars.length > 0) {
+                const last = cachedBars[cachedBars.length - 1];
+                let lastTimeMs = last.time > 10000000000 ? Number(last.time) : Number(last.time) * 1000;
+                if (isDwm) {
+                    const ld = new Date(lastTimeMs);
+                    lastTimeMs = Date.UTC(ld.getUTCFullYear(), ld.getUTCMonth(), ld.getUTCDate());
+                }
+                if (lastTimeMs === timeMs) {
+                    cachedBars[cachedBars.length - 1] = updatedBar;
+                } else if (timeMs > lastTimeMs) {
+                    cachedBars.push(updatedBar);
+                }
+            }
+
+            // Stream to TradingView chart active subscribers matching current symbol
+            for (const uid in realtimeSubscribers) {
+                if (realtimeSubscribers.hasOwnProperty(uid)) {
+                    const sub = realtimeSubscribers[uid];
+                    const subSym = (sub && sub.symbol) ? String(sub.symbol).replace(/^.*:/, "").replace(/\.NS$/i, "").trim().toUpperCase() : "";
+                    if (subSym && curSym && subSym !== curSym) continue;
+                    if (typeof sub.callback === "function") {
+                        try {
+                            sub.callback(updatedBar);
+                        } catch(e) {
+                            console.error("Subscriber callback error for " + uid + ":", e);
+                        }
+                    }
+                }
+            }
+        };
+
+        window.setUnderlyingTheme = function(theme) {
+            currentTheme = (theme && theme.toLowerCase() === "light") ? "light" : "dark";
+            if (isChartReady && tvWidget && typeof tvWidget.changeTheme === "function") {
+                tvWidget.changeTheme(currentTheme);
+            }
+        };
+
+        window.toggleSma = function(show) {
+            logMsg("toggleSma: " + show);
+        };
+
+        window.toggleAvwap = function(show) {
+            showAvwapState = Boolean(show);
+            logMsg("toggleAvwap: " + showAvwapState);
+            if (!showAvwapState) {
+                clearAvwapShapes();
+            } else {
+                scheduleRenderAvwaps(50);
+            }
+        };
+
+        window.toggleRs = function(show) {
+            logMsg("toggleRs: " + show);
+        };
+
+        window.updateRsSmaPeriod = function(period) {
+            logMsg("updateRsSmaPeriod: " + period);
+        };
+
+        window.receiveSymbolSearchResults = function(requestId, results) {
+            logMsg("receiveSymbolSearchResults: id=" + requestId + ", count=" + (results ? results.length : 0));
+            if (typeof results === "string") {
+                try { results = JSON.parse(results); } catch(e) {}
+            }
+            const cb = pendingSearchRequests[requestId];
+            if (cb) {
+                delete pendingSearchRequests[requestId];
+                cb(results || []);
+            }
+        };
+
+        window.receiveCompareBars = function(requestId, symbol, rawBars) {
+            logMsg("receiveCompareBars: id=" + requestId + ", symbol=" + symbol + ", count=" + (rawBars ? rawBars.length : 0));
+            if (typeof rawBars === "string") {
+                try { rawBars = JSON.parse(rawBars); } catch(e) {}
+            }
+            const req = pendingCompareBarsRequests[requestId];
+            if (req) {
+                delete pendingCompareBarsRequests[requestId];
+                if (req.timer) clearTimeout(req.timer);
+                const formatted = formatBarsForResolution(rawBars || [], req.resolution);
+                const compareCacheKey = (symbol || req.symbol || "").toUpperCase() + "_" + req.resolution;
+                compareBarsCache[compareCacheKey] = formatted;
+                try {
+                    req.onHistoryCallback(formatted, { noData: formatted.length === 0 });
+                } catch (err) {
+                    logMsg("Error in compare onHistoryCallback: " + err.message);
+                }
+            }
+        };
+
+        // DOM Ready: wait briefly for C# updateUnderlyingChart; if none arrives in 300ms, initialize default
+        window.addEventListener("DOMContentLoaded", function() {
+            setTimeout(function() {
+                if (!tvWidget) {
+                    logMsg("Default startup init for HDFCBANK");
+                    initWidget("HDFCBANK", "D");
+                }
+            }, 300);
+        });
+    </script>
+</body>
+</html>

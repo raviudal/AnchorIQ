@@ -1,0 +1,23 @@
+<Application x:Class="EquityAvwapApp.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <!-- Global dynamic theme brush defaults -->
+        <SolidColorBrush x:Key="AppBg" Color="#121212"/>
+        <SolidColorBrush x:Key="TextFg" Color="#DDDDDD"/>
+        <SolidColorBrush x:Key="PanelBg" Color="#1E1E1F"/>
+        <SolidColorBrush x:Key="ControlBg" Color="#252526"/>
+        <SolidColorBrush x:Key="ControlFg" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="Border" Color="#2D2D30"/>
+        <SolidColorBrush x:Key="TextLabelFg" Color="#CCCCCC"/>
+        <SolidColorBrush x:Key="HeaderBg" Color="#1A1A1C"/>
+        <SolidColorBrush x:Key="AccentBg" Color="#007ACC"/>
+        <!-- Info chip colors -->
+        <SolidColorBrush x:Key="ChipBg" Color="#1A2535"/>
+        <SolidColorBrush x:Key="ChipLabelFg" Color="#78909C"/>
+        <SolidColorBrush x:Key="ChipFg" Color="#CFD8DC"/>
+        <!-- Warning/Caution/Highlight text color -->
+        <SolidColorBrush x:Key="WarningFg" Color="#FFD600"/>
+    </Application.Resources>
+</Application>

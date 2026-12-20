@@ -1,0 +1,71 @@
+<Window x:Class="EquityAvwapApp.TradeChartWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="Trade Chart" Height="740" Width="1180"
+        WindowStartupLocation="CenterOwner"
+        Background="#121212" Foreground="#F5F5F5">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Trade Info Header -->
+        <Border Grid.Row="0" Background="#1E1E1F" BorderBrush="#2D2D30" BorderThickness="0,0,0,1" Padding="12,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="TbHeaderStock" Text="STOCK" FontSize="15" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <Border x:Name="BdrTradeType" Background="#1B5E20" CornerRadius="3" Padding="6,2" Margin="0,0,8,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="TbTradeType" Text="BUY" FontSize="11" FontWeight="Bold" Foreground="White"/>
+                    </Border>
+                    <Border Background="#2D2D30" CornerRadius="3" Padding="6,2" Margin="0,0,8,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="TbTradeTf" Text="D" FontSize="11" FontWeight="SemiBold" Foreground="#CCCCCC"/>
+                    </Border>
+                    <Border Background="#252526" CornerRadius="3" Padding="6,2" VerticalAlignment="Center">
+                        <TextBlock x:Name="TbTradeStatus" Text="OPEN" FontSize="11" FontWeight="SemiBold" Foreground="#FFA726"/>
+                    </Border>
+                </StackPanel>
+
+                <!-- Entry / Stoploss / Target Badges -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Border Background="#1A2196F3" BorderBrush="#2196F3" BorderThickness="1" CornerRadius="3" Padding="10,3" Margin="0,0,10,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="ENTRY: " FontSize="11" FontWeight="Bold" Foreground="#64B5F6"/>
+                            <TextBlock x:Name="TbEntryPrice" Text="₹0.00" FontSize="11" FontWeight="Bold" Foreground="White"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="#1AEF5350" BorderBrush="#EF5350" BorderThickness="1" CornerRadius="3" Padding="10,3" Margin="0,0,10,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="SL: " FontSize="11" FontWeight="Bold" Foreground="#EF5350"/>
+                            <TextBlock x:Name="TbStopLoss" Text="None" FontSize="11" FontWeight="Bold" Foreground="White"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="#1A26A69A" BorderBrush="#26A69A" BorderThickness="1" CornerRadius="3" Padding="10,3">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="TARGET: " FontSize="11" FontWeight="Bold" Foreground="#4DB6AC"/>
+                            <TextBlock x:Name="TbTarget" Text="None" FontSize="11" FontWeight="Bold" Foreground="White"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- LTP & PnL -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="LTP: " FontSize="11" Foreground="#9E9E9E" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="TbLtp" Text="₹0.00" FontSize="12" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <TextBlock Text="P&amp;L: " FontSize="11" Foreground="#9E9E9E" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="TbPnl" Text="₹0.00 (0.00%)" FontSize="12" FontWeight="Bold" Foreground="#66BB6A" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- TradingView WebView2 Chart -->
+        <wv2:WebView2 x:Name="WebChart" Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+    </Grid>
+</Window>

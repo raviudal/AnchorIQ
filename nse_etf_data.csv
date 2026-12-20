@@ -1,0 +1,368 @@
+﻿SYMBOL,UNDERLYING ASSET,CATEGORY,SUB-CATEGORY,LTP,VOLUME
+"SILVERBEES","Domestic price of Silver- based on LBMA Silver daily spot fixing price","COMMODITY","SILVER",143.1,45274968
+"GOLDBEES","Gold","COMMODITY","GOLD",102.54,33327223
+"LIQUIDBEES","Government Securities","DEBT","Overnight ETFs and Liquid ETF",1000.01,2992682
+"LIQUIDCASE","Zerodha Nifty 1D Rate Liquid ETF","DEBT","Overnight ETFs and Liquid ETF",117.28,24906483
+"NIFTYBEES","Nifty 50","EQUITY","Nifty 50",293.1,6477304
+"HDFCSILVER","HDFC Silver ETF","COMMODITY","SILVER",143.33,9760433
+"LIQUID1","Kotak Nifty 1D Rate Liquid ETF","DEBT","Overnight ETFs and Liquid ETF",1135.54,1236186
+"TATSILV","Tata Silver Exchange Traded Fund","COMMODITY","SILVER",14.63,62830043
+"GOLDIETF","Gold","COMMODITY","GOLD",106.29,8221009
+"BANKBEES","Nifty Bank","EQUITY","Nifty Bank",666.03,1261857
+"SILVERIETF","Domestic Price of Silver","COMMODITY","SILVER",149.4,5366090
+"PVTBANIETF","Nifty Private Bank Index","EQUITY","Nifty Private Bank",32.5,23663189
+"PSUBANK","Nifty PSU Bank","EQUITY","Nifty PSU Bank",96.2,7965325
+"TATAGOLD","Tata Gold Exchange Traded Fund","COMMODITY","GOLD",12.12,51616139
+"JUNIORBEES","Nippon India ETF Nifty Next 50 Junior BeES","EQUITY","Nifty Next 50",793.5,768602
+"PVTBANKADD","DSP Nifty Private Bank ETF","EQUITY","Nifty Private Bank",32.6,17094172
+"SBIGOLD","Gold","COMMODITY","GOLD",105.91,4427716
+"SILVERBETA","UTI Silver Exchange Traded Fund (UTI Silver ETF)","COMMODITY","SILVER",144.62,2779185
+"PSUBNKBEES","Nifty PSU Bank","EQUITY","Nifty PSU Bank",107.56,3561897
+"ITBEES","Nifty IT TRI","EQUITY","Nifty IT",36.79,10091250
+"HDFCGOLD","Gold","COMMODITY","GOLD",106.1,3279076
+"SILVER","Physical price of Silver","COMMODITY","SILVER",149.85,2225284
+"LIQUIDADD","DSP S&P BSE Liquid Rate ETF","DEBT","Overnight ETFs and Liquid ETF",1158.07,268756
+"LIQUIDPLUS","Nifty 1D Rate Index","DEBT","Overnight ETFs and Liquid ETF",1116.29,271535
+"GOLD1","Gold","COMMODITY","GOLD",103.52,2827676
+"PSUBANKADD","DSP Nifty PSU Bank ETF","EQUITY","Nifty PSU Bank",96.72,2816850
+"SILVERADD","DSP Silver ETF","COMMODITY","SILVER",14.38,18753450
+"SBISILVER","SBI SILVER ETF","COMMODITY","SILVER",147.28,1827552
+"HDFCSML250","HDFC NIFTY Smallcap 250 ETF","EQUITY","Nifty Smallcap 250",181.93,1490274
+"GOLDETF","Mirae Asset Gold ETF","COMMODITY","GOLD",121.2,2083242
+"SBILIQETF","Nifty 1D Rate Index","DEBT","Overnight ETFs and Liquid ETF",1068.28,231397
+"SILVERAXIS","Axis Silver ETF","COMMODITY","SILVER",149.74,1530939
+"LIQUIDIETF","S&P BSE Liquid Rate Index","DEBT","Overnight ETFs and Liquid ETF",1000,211884
+"GOLDCASE","Zerodha Gold ETF","COMMODITY","GOLD",19.56,10795514
+"SILVER1","Kotak Silver ETF","COMMODITY","SILVER",14.51,13380906
+"MID150BEES","Nifty Midcap 150 TRI","EQUITY","Nifty Midcap 150",235.99,788883
+"SBINIFTY50","Nifty 50","EQUITY","Nifty 50",277.85,665913
+"MAFANG","NYSE FANG+ Total Return Index","GLOBAL INDICES","GLOBAL INDICES",244.5,690404
+"MODEFENCE","Nifty India Defence Total Return Index","EQUITY","Nifty India Defence",106,1470849
+"BANK10ADD","BSE Top 10 Banks Index (TRI)","EQUITY","BSE Top 10 Banks",19.56,7464040
+"SILVERCASE","Commodity-Silver","COMMODITY","SILVER",15.15,9105359
+"MON100","Nasdaq100","GLOBAL INDICES","GLOBAL INDICES",298,454258
+"EGOLD","Edelweiss Gold ETF","COMMODITY","GOLD",123.9,1090791
+"LIQUID","Mirae Asset Nifty 1D Rate Liquid ETF","DEBT","Overnight ETFs and Liquid ETF",999.99,131045
+"SBIDEFETF","BSE India Defence","EQUITY","BSE India Defence",81.49,1498407
+"PHARMABEES","Nifty Pharma TRI","EQUITY","Nifty Pharma",30.83,3801621
+"GOLDADD","DSP Gold ETF","COMMODITY","GOLD",12.09,9341668
+"NIFTYIETF","Nifty 50","EQUITY","Nifty 50",292.3,372362
+"CASHIETF","BSE Liquid Rate Index","DEBT","Overnight ETFs and Liquid ETF",1092.29,95153
+"LIQUIDBETF","Bajaj Finserv Nifty 1D Rate Liquid ETF - Growth","DEBT","Overnight ETFs and Liquid ETF",1111.29,90685
+"MIDCAPBETA","UTI Nifty Midcap 150 Exchange Traded Fund (ETF)","EQUITY","Nifty Midcap 150",230,433352
+"MOREALTY","Motilal Oswal Nifty Realty ETF","EQUITY","Nifty Realty",96.3,1032180
+"GOLDAXIS","Gold","COMMODITY","GOLD",103.4,912685
+"GROWWLIQID","Nifty 1D Rate Index","DEBT","Overnight ETFs and Liquid ETF",111.99,807088
+"LIQUIDETF","Nifty1D rate index","DEBT","Overnight ETFs and Liquid ETF",999.99,85363
+"FMCGIETF","Nifty FMCG Index","EQUITY","Nifty FMCG",53.1,1580091
+"BANKPSU","Nifty PSU Bank Total Return Index","EQUITY","Nifty PSU Bank",96.91,792752
+"LIQGRWBEES","Liquid","DEBT","Overnight ETFs and Liquid ETF",1067.72,65226
+"MOCAPITAL","Nifty Capital Market Total Return Index","EQUITY","Nifty Capital Market",61.2,1066736
+"LTGILTBEES","NIFTY 8-13 yr G-Sec Index","DEBT","GSECS/GILT",29.62,2183981
+"BANKIETF","Nifty Bank","EQUITY","Nifty Bank",66.13,961291
+"GROWWSLVR","Commodity-Silver","COMMODITY","SILVER",14.74,4216444
+"AONELIQUID","Nifty 1D Rate Index","DEBT","Overnight ETFs and Liquid ETF",1089.39,57308
+"IVZSILVER","Silver","COMMODITY","SILVER",15.11,3857960
+"SILVERAG","Mirae Asset Silver ETF","COMMODITY","SILVER",146.65,375804
+"SBIBANKNIF","Nifty Bank","EQUITY","Nifty Bank",661,78363
+"GOLDBETA","Gold","COMMODITY","GOLD",104.6,461681
+"METALIETF","Nifty Metal Index","EQUITY","Nifty Metal",11.95,3914541
+"NIFTYETF","Nifty 50","EQUITY","Nifty 50",280,162225
+"MIDCAPETF","Mirae Asset Mutual Fund - Mirae Asset Nifty Midcap 150 ETF","EQUITY","Nifty Midcap 150",23.28,1945838
+"BANKNIFTY1","Nifty Bank","EQUITY","Nifty Bank",66.86,668907
+"BANKBETF","Bajaj Finserv Nifty Bank ETF","EQUITY","Nifty Bank",65.58,644017
+"PVTBANK","Nifty Private Bank","EQUITY","Nifty Private Bank",31.82,1273487
+"AUTOBEES","Nifty Auto TRI","EQUITY","Nifty Auto",289.47,139220
+"CPSEETF","CPSE ETF","EQUITY","Nifty CPSE",92.2,413123
+"HEALTHIETF","Nifty Healthcare Index","EQUITY","Nifty Healthcare",186.72,198059
+"LOWVOL1","Kotak Nifty 100 Low Vol 30 ETF","EQUITY","NIFTY 100 Low Volatility 30",21.85,1647960
+"SMALLCAP","Mirae Asset Nifty Smallcap 250 Momentum Quality 100 ETF","EQUITY","Nifty Smallcap 250 Momentum Quality 100",48.52,734099
+"EBBETF0430","Nifty BHARAT Bond","DEBT","Bond",1610.55,21872
+"NIFTYAXIS","Nifty 50","EQUITY","Nifty 50",285.73,111664
+"GROWWGOLD","Commodity","COMMODITY","GOLD",12.14,2597305
+"ITBETA","UTI Nifty IT ETF","EQUITY","Nifty IT",355,88295
+"LICMFGOLD","Gold","COMMODITY","GOLD",112.25,267671
+"GROWWDEFNC","Nifty India Defence Index- Total Return Index","EQUITY","Nifty India Defence",97.14,293359
+"NEXT50IETF","Nifty Next 50","EQUITY","Nifty Next 50",77.65,339331
+"INFRAIETF","ICICI Prudential Nifty Infrastructure ETF","EQUITY","Nifty Infrastructure",97.15,263362
+"HDFCNIFTY","Nifty 50","EQUITY","Nifty 50",290.75,87497
+"IT","NIFTY IT Index","EQUITY","NIFTY IT",36.55,684930
+"GROWWRAIL","Nifty India Railways PSU Index","EQUITY","Nifty India Railways PSU",25.75,961237
+"INSUREIETF","BSE Insurance Index","EQUITY","BSE Insurance",15.53,1553091
+"ALPHA","NIFTY Alpha 50 Index","EQUITY","NIFTY Alpha 50",52.45,453014
+"ICICIB22","S&P BSE BHARAT 22 index","EQUITY","BSE BHARAT 22",118.25,200477
+"METAL","Nifty Metal Total Return Index","EQUITY","Nifty Metal",11.95,1915702
+"NIFTY1","Nifty 50","EQUITY","Nifty 50",285.9,79715
+"HNGSNGBEES","Hang Seng Index","GLOBAL INDICES","GLOBAL INDICES",438.65,50179
+"MOMENTUM30","Nifty 200 Momentum 30 Index","EQUITY","Nifty 200 Momentum 30",30.63,725758
+"GROWWPOWER","BSE Power Index - TRI","EQUITY","BSE Power",10.77,2010282
+"MONQ50","Nasdaq Q-50 Total Return Index","GLOBAL INDICES","GLOBAL INDICES",224,94449
+"BFSI","Nifty Financial Services Index","EQUITY","Nifty Financial Services",29.96,698693
+"HDFCPSUBK","HDFC NIFTY PSU BANK ETF","EQUITY","Nifty PSU Bank",97.7,205387
+"MID150CASE","Zerodha Nifty Midcap 150 ETF","EQUITY","Nifty Midcap 150",11.47,1646835
+"PSUBNKIETF","ICICI Prudential Nifty PSU Bank ETF","EQUITY","Nifty PSU Bank",97.7,193239
+"MOM100","Nifty Midcap 100","EQUITY","Nifty Midcap 100",67.36,267825
+"GROWWHOSPI","BSE Hospitals Index","EQUITY","BSE Hospitals",53.48,334514
+"MONIFTY500","Motilal Oswal Nifty 500 ETF","EQUITY","Nifty 500",24.68,707858
+"SILVERBND","Commodity - Silver","COMMODITY","SILVER",151.66,113217
+"ITIETF","Nifty IT Index","EQUITY","Nifty IT",36.58,451467
+"BANKBETA","Nifty Bank","EQUITY","Nifty Bank",66.39,250374
+"NEXT50","Nifty Next 50","EQUITY","Nifty Next 50",760.75,21477
+"MIDCAPIETF","Nifty Midcap 150","EQUITY","Nifty Midcap 150",23.52,694285
+"MASPTOP50","S&P 500 Top 50 Total Return Index","GLOBAL INDICES","GLOBAL INDICES",92.9,164934
+"SML100CASE","Nifty Smallcap 100 Index","EQUITY","Nifty Smallcap100",11.2,1354258
+"BSLNIFTY","Nifty 50","EQUITY","Nifty 50",30.2,495558
+"DEFENCE","BSE India Defence","EQUITY","BSE India Defence",81.2,182119
+"GROWWNIFTY","Nifty 50 Index - TRI","EQUITY","Nifty 50",10.41,1393643
+"BANKETF","Mirae Asset Nifty Bank ETF","EQUITY","Nifty Bank",654.99,20960
+"SBINEXT50","Nifty Next 50","EQUITY","Nifty Next 50",787,17078
+"ITETF","Mirae Asset Nifty IT ETF","EQUITY","Nifty IT",34.98,365992
+"HDFCPVTBAN","HDFC NIFTY Private Bank ETF","EQUITY","Nifty Private Bank",32.72,394657
+"BSLGOLDETF","Gold","COMMODITY","GOLD",109.56,113547
+"ELIQUID","Nifty 1D Rate Index (Debt Index)","DEBT","Overnight ETFs and Liquid ETF",1060.76,11590
+"NIFTYCASE","Nifty Index 50 Index","EQUITY","Nifty 50",10.32,1179607
+"HDFCMID150","HDFC NIFTY Midcap 150 ETF","EQUITY","Nifty Midcap 150",23.11,519831
+"HDFCNIFIT","HDFC NIFTY IT ETF","EQUITY","Nifty IT",35.3,338667
+"HEALTHY","Nifty Healthcare TRI","EQUITY","Nifty Healthcare",18.92,630999
+"HDFCGROWTH","HDFC NIFTY Growth Sectors 15 ETF","EQUITY","Nifty Growth Sectors 15",126.24,93693
+"GILT5YBEES","Nifty 5 yr Benchmark G-Sec Index","DEBT","GSECS/GILT",66.23,178273
+"MOM30IETF","ICICI Prudential Nifty 200 Momentum 30 ETF","EQUITY","Nifty 200 Momentum 30",31.24,364033
+"IVZINNIFTY","Nifty 50","EQUITY","Nifty 50",294.82,36774
+"OILIETF","Nifty Oil & Gas Index","EQUITY","Nifty Oil & Gas",11.42,920400
+"TOP10ADD","Nifty Top 10 Equal Weight Index","EQUITY","Nifty Top 10 Equal Weight",97.4,107535
+"MOMENTUM50","Nifty 500 Momentum 50 Total Return Index","EQUITY","Nifty 500 Momentum 50",54.52,192788
+"MIDSMALL","Mirae Asset Nifty MidSmallcap400 Momentum Quality 100 ETF","EQUITY","Nifty MidSmallcap400 Momentum Quality 100",52.77,196068
+"ALPL30IETF","Nifty Alpha Low-Volatility 30 Index","EQUITY","Nifty Alpha Low-Volatility 30",27.6,368554
+"FINIETF","ICICI Prudential Nifty Financial Services Ex-Bank ETF","EQUITY","Nifty Financial Services Ex-Bank",32.67,302760
+"TNIDETF","Nifty India Digital Index","EQUITY","Nifty Private Bank",91.01,107981
+"DIVOPPBEES","Nifty Dividend Opportunities 50 TRI","EQUITY","Nifty Dividend Opportunities 50",78.7,124335
+"MOVALUE","Motilal Oswal S&P BSE Enhanced Value ETF","EQUITY","BSE Enhanced Value",113.5,85006
+"IVZINGOLD","Gold","COMMODITY","GOLD",107.55,86659
+"AONESILVER","Domestic price of Silver","COMMODITY","SILVER",5.9,1595711
+"HDFCLIQUID","HDFC Nifty 1D Rate Liquid ETF","DEBT","Overnight ETFs and Liquid ETF",1090.64,8200
+"POWERIETF","BSE Power Index","EQUITY","BSE Power Index",71.46,122265
+"HDFCNIFBAN","Nifty Bank","EQUITY","Nifty Bank",66.07,132830
+"MOSILVER","Domestic Price of Physical Silver","COMMODITY","SILVER",149.04,57189
+"MOSMALL250","Motilal Oswal Nifty Smallcap 250 ETF","EQUITY","Nifty Smallcap 250",18.06,471235
+"SBIQUALITY","Nifty 200 Quality 30 Index","EQUITY","Nifty 200 Quality 30",219.13,38488
+"CHEMICAL","Nifty Chemicals Index (TRI)","EQUITY","Nifty Chemicals",29.3,274223
+"NIF100BEES","Nifty 100 TRI","EQUITY","Nifty 100",283.25,27380
+"TOP100CASE","Zerodha Nifty 100 ETF","EQUITY","Nifty 100",11.17,682536
+"QGOLDHALF","Gold","COMMODITY","GOLD",102.8,71575
+"AUTOIETF","Nifty Auto Index","EQUITY","Nifty Auto",29,252906
+"ESILVER","Edelweiss Silver ETF","COMMODITY","SILVER",150.8,46829
+"ABSL10BANK","BSE Top 10 Banks Index","EQUITY","BSE Top 10 Banks",194.94,36470
+"NV20IETF","Nifty50 Value 20","EQUITY","Nifty 50 Value 20",14.56,481402
+"MAHKTECH","Hang Seng TECH Total Return Index","GLOBAL INDICES","GLOBAL INDICES",20.5,335712
+"SENSEXIETF","SENSEX","EQUITY","BSE Sensex",961.87,6991
+"CONSUMBEES","Nifty India Consumption TRI","EQUITY","Nifty India Consumption",135.71,49132
+"BNKETFAXIS","Nifty Bank","EQUITY","Nifty Bank",661.53,10108
+"GROWWCAPM","Nifty Capital Markets Index","EQUITY","Nifty Capital Market",12.92,504098
+"LIQUIDSHRI","SHRIRAM NIFTY 1D RATE LIQUID ETF","DEBT","Overnight ETFs and Liquid ETF",1133.96,5682
+"BSE500IETF","S&P BSE 500 index","EQUITY","BSE 500",40.97,156703
+"ALPHAETF","Mirae Asset Nifty 200 Alpha 30 ETF","EQUITY","Nifty 200 Alpha 30",26.45,238212
+"MIDSELIETF","S&P BSE Midcap Select Index","EQUITY","BSE Midcap Select",19.65,312287
+"LOWVOLIETF","Nifty 100 Low Volatility 30 Index","EQUITY","Nifty 100 Low Volatility 30",22.71,268115
+"SMALL250","Nifty Smallcap 250","EQUITY","Nifty Smallcap 250",18.07,333357
+"AONEGOLD","Domestic price of Gold","COMMODITY","GOLD",11.65,508091
+"HDFCMOMENT","HDFC NIFTY200 Momentum 30 ETF","EQUITY","Nifty 200 Momentum 30",30.75,189384
+"HDFCNIMEG","Nifty Metal Index TRI","EQUITY","Nifty Metal",117.69,48198
+"ITADD","DSP Nifty IT ETF","EQUITY","Nifty IT",34.93,160856
+"INFRABEES","Nifty Infra","EQUITY","Nifty Infrastructure",974.24,5544
+"HDFCSENSEX","SENSEX","EQUITY","BSE Sensex",94.88,55570
+"MOM50","Nifty 50","EQUITY","Nifty 50",270.1,19452
+"GROWWPSUBK","Nifty PSU Bank Index - TRI","EQUITY","Nifty PSU Bank",96.4,54653
+"LTGILTCASE","Nifty 8-13 Yr G-Sec Index","DEBT","GSECS/GILT",30.26,171878
+"SILVER360","Commodity-Silver","COMMODITY","SILVER",147.03,34685
+"MOHEALTH","Motilal Oswal S&P BSE Healthcare ETF","EQUITY","BSE Healthcare",56.49,90502
+"EBBETF0431","Nifty BHARAT Bond","DEBT","Bond",1434,3348
+"ENERGY","Nifty Energy","EQUITY","Nifty Energy",37.42,125238
+"ELM250","Nifty LargeMidcap 250 TRI","EQUITY","Nifty LargeMidcap 250",16.82,274909
+"COMMOIETF","ICICI Prudential Nifty Commodities ETF","EQUITY","Nifty Commodities",95.36,44601
+"ABSLPSE","Aditya Birla Sun Life Nifty PSE ETF","EQUITY","Nifty PSE",9.95,408198
+"ABSLBANETF","Nifty Bank","EQUITY","Nifty Bank",66,61743
+"INTERNET","Equity Index","EQUITY","Nifty India Internet",14.58,273588
+"AONENIFTY","Nifty 50 Index","EQUITY","Nifty 50",10.63,371365
+"MIDCAP","Nifty Midcap 50 Index","EQUITY","NIFTY Midcap 50",18.42,215003
+"MULTICAP","Nifty500 Multicap 50:25:25 Index","EQUITY","Nifty 500 Multicap 50:25:25",17.07,229240
+"HDFCNEXT50","HDFC NIFTY NEXT 50 ETF","EQUITY","Nifty Next 50",75.14,48170
+"SILVER001","Commodity - Silver","COMMODITY","SILVER",15.28,235169
+"TOP15IETF","Nifty Top 15 Equal Weight Index","EQUITY","Nifty Top 15 Equal Weight",10.76,316341
+"SELECTIPO","BSE Select IPO Index","EQUITY","BSE Select IPO",48.68,69330
+"SENSEXETF","Mirae Asset S&P BSE Sensex ETF","EQUITY","BSE Sensex",86.51,38754
+"FMCGADD","Nifty FMCG Index (TRI)","EQUITY","Nifty FMCG",49.81,67028
+"MOMMIDCAP","BSE Midcap 150 Momentum 30 TRI","EQUITY","BSE Midcap 150 Momentum 30",12.91,257275
+"EVIETF","Nifty EV & New Age Automotive ETF","EQUITY","Nifty EV and New Age Automotive",32.25,100224
+"MOENERGY","Nifty Energy Index","EQUITY","Nifty Energy",37.37,85425
+"GROWWRLTY","Index","EQUITY","Nifty Realty",10.72,296570
+"SBIPSUBNK","BSE PSU Bank Index TRI","EQUITY","BSE PSU Bank",56.15,55818
+"EMULTIMQ","Nifty500 Multicap Momentum Quality 50 Total Return Index","EQUITY","Nifty 500 Multicap Momentum Quality 50",41.5,74004
+"GROWWEV","Nifty EV and New Age Automotive Index","EQUITY","Nifty EV and New Age Automotive",32.06,94891
+"GROWWMETAL","Nifty Metal Index","EQUITY","Nifty Metal",11.34,267382
+"EBBETF0433","BHARAT Bond ETF-April 2033","DEBT","Bond",1303.96,2300
+"GROWWNET","Index","EQUITY","Nifty India Internet",10.75,271516
+"NIFTYBETA","Nifty 50","EQUITY","Nifty 50",285.93,9912
+"MOBANK10","BSE Top 10 Banks Total Return Index","EQUITY","BSE Top 10 Banks",19.36,139576
+"MOGOLD","Domestic Price of Physical Gold","COMMODITY","GOLD",123.15,21932
+"MAKEINDIA","Nifty India Manufacturing Total Return Index","EQUITY","Nifty India Manufacturing",163.45,15508
+"NIFTYADD","Nifty 50 Index","EQUITY","Nifty 50",271.02,9141
+"NV20BEES","Nifty50 Value20 TRI","EQUITY","Nifty 50 Value 20",150,16278
+"ECAPINSURE","BSE Capital Markets & Insurance Total Return Index","EQUITY","BSE Capital Markets & Insurance",24.72,97410
+"AONETOTAL","Nifty Total Market Index","EQUITY","Nifty Total Market",12.22,196688
+"VAL30IETF","Nifty200 Value 30 Index","EQUITY","Nifty 200 Value 30",15.15,159682
+"SBIIT","Nifty IT Index","EQUITY","Nifty IT",364.53,6469
+"NEXT50BETA","Nifty Next 50","EQUITY","Nifty Next 50",79.48,28029
+"HYBRIDETF","Nifty200 Momentum 30 Plus 8-13 yr G-Sec 50:50 Total Return Index","Hybrid","Equity/Debt",9.97,218889
+"SHARIABEES","Shariah","EQUITY","Nifty 50 Shariah",481.02,4420
+"MIDQ50ADD","Nifty Midcap 150 Quality 50 Index","EQUITY","Nifty Midcap 150 Quality 50",24.2,84991
+"NIF500BETA","Nifty 500","EQUITY","Nifty 500",39.85,52697
+"SBIMIDMOM","Nifty Midcap 150 Momentum 50 Index","EQUITY","Nifty Midcap 150 Momentum 50",64.25,29686
+"ABSLLIQUID","Aditya Birla Sun Life CRISIL Overnight Fund AI ETF","DEBT","Overnight ETFs and Liquid ETF",1000,1805
+"SENSEXBETA","SENSEX","EQUITY","BSE Sensex",918.58,1843
+"EVINDIA","Nifty EV and New Age Automotive Total Return Index","EQUITY","Nifty EV and New Age Automotive",32.35,52140
+"BBETF0432","Nifty BHARAT Bond Index - April 2032","DEBT","Bond",1344,1246
+"MOLOWVOL","Nifty Midcap 100 TRI","EQUITY","Nifty Midcap 100",36.55,44944
+"SENSEXAXIS","AXIS S&P BSE SENSEX ETF","EQUITY","BSE Sensex",86.08,17847
+"QUAL30IETF","ICICI Prudential Nifty 200 Quality 30 ETF","EQUITY","Nifty 200 Quality 30",21.05,73724
+"NIFTYBETF","Bajaj Finserv Nifty 50 ETF","EQUITY","Nifty 50",265.65,5717
+"QNIFTY","Nifty 50","EQUITY","Nifty 50",284.2,5219
+"MID150","Nifty Midcap 150 Index","EQUITY","Nifty Midcap 150",23.22,63993
+"NIFTYJBLK","INDEX","EQUITY","Nifty 50",13.21,111340
+"FLEXIADD","Nifty500 Flexicap Quality 30 TRI","EQUITY","Nifty 500 Flexicap Quality 30",10.23,142947
+"GOLDBND","Commodity - Gold","COMMODITY","GOLD",124.06,11697
+"PHARMAIETF","Nifty Pharma","EQUITY","Nifty Pharma",29.72,48615
+"CONSUMER","Nifty India New AgeConsumption","EQUITY","Nifty India New Age Consumption",12.27,116574
+"CONSUMIETF","Nifty India Consumption Index","EQUITY","Nifty India Consumption",126.27,11074
+"EQUAL50ADD","NIFTY 50 Equal Weight Index","EQUITY","NIFTY 50 Equal Weight",356,3857
+"HDFCNIF100","HDFC NIFTY 100 ETF","EQUITY","Nifty 100",27.41,49656
+"NETF","Tata Nifty 50 Exchange Traded Fund","EQUITY","Nifty 50",281.06,4879
+"CEMNTGROWW","Nifty Cements Index TRI","EQUITY","Nifty Cements",14.11,95973
+"SBIPVTBNK","Nifty Private Bank Index","EQUITY","Nifty Private Bank",325.6,3814
+"HDFCBSE500","HDFC S&P BSE 500 ETF","EQUITY","BSE 500",38.76,32034
+"HEALTHADD","DSP Nifty Healthcare ETF","EQUITY","Nifty Healthcare",18.52,67027
+"GOLD360","Commodity-Gold","COMMODITY","GOLD",121.8,9896
+"NIF100IETF","Nifty 100","EQUITY","Nifty 100",29.81,40517
+"BBNPPGOLD","Baroda BNP Paribas Gold ETF","COMMODITY","GOLD",120.6,9792
+"MOMOMENTUM","Nifty 200 Momentum 30 Total Return Index","EQUITY","Nifty 200 Momentum 30",61.38,18081
+"EQUAL200","BSE 200 Equal Weight","EQUITY","BSE 200 Equal Weight",13.78,79641
+"LICNFNHGP","Nifty 100","EQUITY","Nifty 100",292,3676
+"SBI10YGILT","Nifty 10 yr Benchmark G-Sec Index","DEBT","GSECS/GILT",263,3991
+"BANKADD","DSP Nifty Bank ETF","EQUITY","Nifty Bank",66,15965
+"AONETMMQ50","Nifty Total Market Momentum Quality 50 TRI","EQUITY","Nifty Total Market Momentum Quality 50",10.36,98202
+"GROWWMOM50","Nifty 500 Momentum 50 Index- Total Return Index","EQUITY","Nifty 500 Momentum 50",11.07,88165
+"LIQUIDSBI","SBI NIFTY 1D Rate ETF","DEBT","Overnight ETFs and Liquid ETF",1000,946
+"MANUFGBEES","Nifty India Manufacturing TRI","EQUITY","Nifty India Manufacturing",162.61,5824
+"NIFTY100EW","Nifty 100 Equal Weight Index","EQUITY","Nifty 100 Equal Weight",35.69,26133
+"MOMIDMTM","Nifty Midcap 150 Momentum 50 Total Return Index","EQUITY","Nifty Midcap 150 Momentum 50",64.75,14296
+"MOTOUR","Nifty India Tourism Total Return Index","EQUITY","Nifty India Tourism",84.02,10911
+"HEALTHAXIS","Nifty Healthcare Index","EQUITY","Nifty Healthcare",184.88,4916
+"HEALTHCARE","Nifty 500 Healthcare Index","EQUITY","Nifty 500 Healthcare",23.82,37984
+"MOQUALITY","Motilal Oswal S&P BSE Quality ETF","EQUITY","BSE Quality",199.3,4529
+"SMALLIETF","Nifty Smallcap 250 Index","EQUITY","Nifty Smallcap 250",18.08,46868
+"GROWWSC250","Nifty Smallcap 250 Index - TRI","EQUITY","Nifty Smallcap 250",10.37,81060
+"NV20","Nifty50 Value 20","EQUITY","Nifty 50 Value 20",14.99,55873
+"SBISMLETF","Nifty Smallcap 250 Index","EQUITY","Nifty Smallcap 250",18,46076
+"NIFTYQLITY","Aditya Birla Sun Life Nifty 200 Quality 30 ETF","EQUITY","Nifty 200 Quality 30",21.19,39084
+"GROWWCHEM","Nifty Chemicals Index - TRI","EQUITY","Nifty Chemicals",29.16,28109
+"TOP20","Nifty Top 20 Equal Weight","EQUITY","Nifty Top 20 Equal Weight",9.7,84379
+"TECH","Nifty IT TRI Index","EQUITY","Nifty IT",36.12,22478
+"HDFCQUAL","HDFC NIFTY100 Quality 30 ETF","EQUITY","Nifty 100 Quality 30",61.27,13012
+"VALUEAXIS","Nifty500 Value 50 TRI","EQUITY","Nifty 500 Value 50",31.74,25054
+"MOMGF","Nifty India Manufacturing Total Return Index","EQUITY","Nifty India Manufacturing",160.73,4766
+"ITAXIS","NIFTY IT Index","EQUITY","Nifty IT",363.33,2093
+"MIDBANKADD","BSE MidSmall Private Banks Index","EQUITY","BSE MidSmall Private Banks",16.49,46048
+"EBANK10","BSE Top 10 Bank Total Return Index","EQUITY","BSE Top 10 Banks",19.33,38488
+"MNC","Kotak Nifty MNC ETF","EQUITY","Nifty MNC",32.18,22691
+"MOMENTUM","Aditya Birla Sun Life Nifty 200 Momentum 30 ETF","EQUITY","Nifty 200 Momentum 30",31,22498
+"SBIVALETF","Nifty200 Value 30 Index","EQUITY","Nifty 200 Value 30",14.72,46300
+"BANKCASE","BSE Top 10 Banks","EQUITY","BSE Top 10 Banks",118,5320
+"INFRA","Nifty India Infrastructure & Logistics","EQUITY","Nifty India Infrastructure & Logistics",11.86,49557
+"GILT5BETA","UTI Nifty 5 yr Benchmark G-Sec ETF","DEBT","GSECS/GILT",66.57,8792
+"MONEXT50","Nifty Next 50 Total Return Index","EQUITY","Nifty Next 50",73.69,7968
+"LICNETFGSC","Nifty 8-13 Yr Gsec","DEBT","GSECS/GILT",29.15,19780
+"UNIONGOLD","Commodity Gold","COMMODITY","GOLD",121,4685
+"CHOICEGOLD","Gold","COMMODITY","GOLD",123.78,4614
+"QUALITY30","Nifty200 Quality 30 Index","EQUITY","Nifty 200 Quality 30",20.44,27356
+"HDFCVALUE","HDFC NIFTY50 Value 20 ETF","EQUITY","Nifty 50 Value 20",134.87,4106
+"NPBET","Nifty Private Bank Index","EQUITY","Nifty Private Bank",331.65,1539
+"PVTBKGROWW","Nifty Private Bank Index - TRI","EQUITY","Nifty Private Bank",32.17,15855
+"GROWWNXT50","Index","EQUITY","Nifty Next 50",73.5,6760
+"GROWWN200","Nifty 200 Index- Total Return Index","EQUITY","Nifty 200",11.78,41571
+"ABSLNN50ET","Nifty Next 50","EQUITY","Nifty Next 50",77.7,6297
+"GSEC10IETF","ICICI Prudential Nifty 10 yr Benchmark G-Sec ETF","DEBT","GSECS/GILT",260.26,1734
+"GROWWMC150","Nifty Midcap 150 Index - TRI","EQUITY","Nifty Midcap 150",226.41,1961
+"GROWWLOVOL","Nifty 500 Low Volatility 50 Index   TRI","EQUITY","Nifty 500 Low Volatility 50",10.71,37180
+"NEXT50ADD","Nifty Next 50 TRI","EQUITY","Nifty Next 50",74,5339
+"IDFNIFTYET","Nifty 50","EQUITY","Nifty 50",281,1332
+"MOREIT","Nifty REITs & Realty","EQUITY","Nifty REITs & Realty",10.09,37088
+"INSURADD","BSE Insurance Index","EQUITY","BSE Insurance Index",15.32,24167
+"HDFCLOWVOL","HDFC NIFTY100 Low Volatility 30 ETF","EQUITY","Nifty 100 Low Volatility 30",21.21,17102
+"MOMETAL","Nifty Metal Index","EQUITY","Nifty Metal",11.88,30167
+"BSLSENETFG","BSE SENSEX Index","EQUITY","BSE SENSEX",84.67,4170
+"MOGSEC","Nifty 5 yr Benchmark G-Sec Index","DEBT","GSECS/GILT",65.7,5074
+"VALUE","Nifty 500 Value 50","EQUITY","Nifty 500 Value 50",15.62,20215
+"BANK10BETF","Bajaj Finserv BSE Top 10 Banks ETF","EQUITY","BSE Top 10 Banks",23.95,13069
+"SBIEQLWT50","Nifty50 Equal Weight","EQUITY","Nifty 50 Equal Weight",34.45,7902
+"SNXT50BETA","BSE Sensex Next 50","EQUITY","BSE SENSEX Next 50",94.67,2836
+"MOINFRA","BSE India Infrastructure Total Return Index","EQUITY","BSE India Infrastructure",57.71,4405
+"SMALLGROWW","Nifty Smallcap 250 Momentum Quality 100 Index TRI","EQUITY","Nifty Smallcap 250 Momentum Quality 100",48.8,5162
+"NEXT30ADD","BSE SENSEX Next 30 Index","EQUITY","BSE SENSEX Next 30",42.87,5552
+"BIRLATOTAL","BSE Total Market","EQUITY","BSE Total Market",10.93,21077
+"TWCGOLDETF","Commodity","COMMODITY","GOLD",124.31,1822
+"SBICONS","Nifty India Consumption Index","EQUITY","Nifty India Consumption",126.14,1792
+"LICNETFSEN","SENSEX","EQUITY","BSE Sensex",970.95,234
+"NXT100CASE","Nifty Next 100","EQUITY","Nifty Next 100",10.82,20122
+"MSCIINDIA","MSCI India Index","EQUITY","MSCI India",31.15,6773
+"CONS","Kotak Nifty India Consumption ETF","EQUITY","Nifty India Consumption",12.62,16661
+"EBANKNIFTY","Edelweiss Nifty Bank ETF","EQUITY","Nifty Bank",64.69,3202
+"NEXT50ETF","Nifty Next 50 Index","EQUITY","Nifty Next 50",74.22,2609
+"ESG","NIFTY100 ESG SECTOR LEADERS","EQUITY","Nifty 100 ESG Sector Leaders",43.47,4427
+"MOGROWTH","Nifty500 Growth 50","EQUITY","Nifty500 Growth 50",10.35,18483
+"GROWWPSE","Nifty PSE Index - TRI","EQUITY","Nifty PSE",98.99,1883
+"MOIPO","BSE Select IPO Total Return Index","EQUITY","BSE Select IPO",48.75,3490
+"HSBCGOLD","Commodity","COMMODITY","GOLD",108.64,1542
+"MOMNC","Nifty MNC ETF Total Return Index","EQUITY","Nifty MNC ETF",31.19,5373
+"EQUAL50","Nifty50 Equal Weight","EQUITY","Nifty 50 Equal Weight",342.76,463
+"LICNMID100","LIC MF Nifty Midcap 100 ETF","EQUITY","Nifty Midcap 100",62.04,2328
+"EENERGY","Nifty Energy","EQUITY","Nifty Energy",37.85,3917
+"LOWVOL","Mirae Asset Nifty 100 Low Volatility 30 ETF","EQUITY","Nifty 100 Low Volatility 30",212.08,666
+"MOALPHA50","Nifty Alpha 50 Total Return Index","EQUITY","Nifty Alpha 50",54,2503
+"DIVIDEND","BSE 500 Dividend Leaders","EQUITY","BSE 500 Dividend Leaders 50",35.3,3733
+"ENIFTY","Nifty 50 TRI","EQUITY","Nifty 50",26,4987
+"SMALLADD","Nifty Smallcap 250 Index","EQUITY","Nifty Smallcap 250",18.14,6341
+"CONSUMAXIS","NIFTY India Consumption Index","EQUITY","Nifty India Consumption",125.99,914
+"MOPVTBANK","NIFTY PRIVATE BANK","EQUITY","NIFTY PRIVATE BANK",10.05,11073
+"MON50EQUAL","Nifty 50 Equal Weight Total Return Index","EQUITY","NIFTY 50 Equal Weight",34.8,3214
+"HFTSEINDIA","FTSE India Equity","EQUITY","FTSE India Equity",33.53,3006
+"MIDCAPADD","Nifty Midcap 150 Index","EQUITY","Nifty Midcap 150",22.75,4228
+"ABSLMSCIN","MSCI India Index","EQUITY","MSCI India",30.74,2997
+"SBIMID150","Nifty Midcap 150 Index","EQUITY","Nifty Midcap 150",22.85,3623
+"ENERGYAXIS","Nifty Energy","EQUITY","Nifty Energy",18.73,4112
+"LARGEMID50","BSE LargeMid (60:40) Stable Dividend 50 TRI (Total Return Index)","EQUITY","BSE LargeMid (60:40) Stable Dividend 50",37.82,1813
+"GSEC5IETF","Nifty 5 yr Benchmark G-Sec Index","DEBT","GSECS/GILT",65.8,970
+"SNXT30BEES","BSE Sensex Next 30 Index","EQUITY","BSE Sensex Next 30",42.5,1453
+"EMETAL","Nifty Metal Total Return Index","EQUITY","Nifty Metal",11.99,5108
+"MOSERVICE","Nifty Services Sector Total Return Index","EQUITY","Nifty Services Sector",33.44,1683
+"LICNETFN50","Nifty 50","EQUITY","Nifty 50",287.8,176
+"SENSEXADD","DSP S&P BSE Sensex ETF","EQUITY","BSE Sensex",86.12,585
+"MOPSUBANK","NIFTY PSU BANK","EQUITY","NIFTY PSU BANK",95.42,451
+"MOPSE","Nifty PSE Total Return Index","EQUITY","Nifty PSE",97.78,402
+"ENEXT50","Nifty Next 50 Total Return Index","EQUITY","Nifty Next 50",72.2,474
+"MONIFTY100","Nifty 100 Total Return Index","EQUITY","Nifty 100",26.8,1279
+"MSCIADD","MSCI India Index","EQUITY","MSCI India",30.69,842
+"GILT10BETA","UTI Nifty 10 yr Benchmark G-Sec ETF","DEBT","GSECS/GILT",26.62,905
+"MOOILGAS","Nifty Oil & Gas ETF Total Return Index","EQUITY","Nifty Oil & Gas",11.34,1917
+"MSCI360","MSCI India Index","EQUITY","MSCI India",10.54,1804
+"SECLEDBETA","BSE India Sector Leaders","EQUITY","BSE India Sector Leaders TRI",15.31,1049
+"BBNPNBETF","Baroda BNP Paribas NIFTY Bank ETF","EQUITY","NIFTY Bank",64.57,210
+"ABGSEC","Aditya Birla Sun Life CRISIL Broad Based Gilt ETF","DEBT","GSECS/GILT",114.25,118
+"ESENSEX","BSE Sensex TRI","EQUITY","BSE Sensex",85.17,155
+"MO10YGSEC","Nifty 10 yr Benchmark G-Sec","DEBT","GSECS/GILT",10.05,1109
+"LIQUIDBETA","Nifty 1D Rate Index","DEBT","Overnight ETFs and Liquid ETF",1019.96,10
+"IVZSENSEX","BSE Sensex TRI","EQUITY","BSE Sensex",83.65,108
+"FARBEES","CRISIL-IBX FAR Gilt","DEBT","GSECS/GILT",132.49,28
+"IVZBANKNF","Nifty Bank TRI","EQUITY","Nifty Bank",63.95,50
+"ELMDIV","Index (BSE LargeMid (60:40) Stable Dividend 50)","EQUITY","BSE LargeMid (60:40) Stable Dividend 50",37.34,84
+"GSEC10YEAR","Mirae Asset Nifty 8-13 yr G-Sec ETF","DEBT","GSECS/GILT",30.43,40
+"GSEC10ADD","Nifty 10 yr Benchmark G-Sec","DEBT","GSECS/GILT",26.66,20
+"GSEC10ABSL","CRISIL 10 Year Gilt ETF","DEBT","GSECS/GILT",111.2,0

@@ -1,0 +1,203 @@
+<Window x:Class="EquityAvwapApp.DbManagerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Database &amp; Stock Data Manager" Height="640" Width="980"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResize" MinWidth="780" MinHeight="520"
+        Background="{DynamicResource AppBg}" Foreground="{DynamicResource TextFg}">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- Title -->
+            <RowDefinition Height="Auto"/> <!-- Stats Panel -->
+            <RowDefinition Height="*"/>    <!-- Downloader Panel -->
+            <RowDefinition Height="Auto"/> <!-- Progress / Status -->
+            <RowDefinition Height="Auto"/> <!-- Footer Actions -->
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+            <TextBlock Text="🗄️ Database &amp; Stock Data Cache" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource ControlFg}"/>
+            <TextBlock Text="Manage local historical stock data downloads using Yahoo Finance APIs." FontSize="11" Foreground="{DynamicResource TextLabelFg}"/>
+        </StackPanel>
+
+        <!-- Stats Panel -->
+        <Border Grid.Row="1" Background="{DynamicResource PanelBg}" BorderBrush="{DynamicResource Border}" BorderThickness="1" CornerRadius="4" Padding="12,10" Margin="0,0,0,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Database Path:" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextLabelFg}"/>
+                    <TextBlock x:Name="TbDbPath" Text="screener_cache.db" FontSize="12" Foreground="{DynamicResource TextFg}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <StackPanel Margin="0,0,20,0">
+                        <TextBlock Text="Total Candles:" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextLabelFg}"/>
+                        <TextBlock x:Name="TbTotalCandles" Text="0" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource ControlFg}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Cached Stocks:" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextLabelFg}"/>
+                        <TextBlock x:Name="TbCachedStocks" Text="0" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource ControlFg}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Downloader Panel -->
+        <TabControl Grid.Row="2" Background="{DynamicResource PanelBg}" BorderBrush="{DynamicResource Border}" Foreground="{DynamicResource TextFg}">
+            <TabControl.Resources>
+                <Style TargetType="TabItem">
+                    <Setter Property="HeaderTemplate">
+                        <Setter.Value>
+                            <DataTemplate>
+                                <ContentPresenter Content="{TemplateBinding Content}" Margin="10,4"/>
+                            </DataTemplate>
+                        </Setter.Value>
+                    </Setter>
+                    <Setter Property="Background" Value="#333335"/>
+                    <Setter Property="Foreground" Value="{DynamicResource TextFg}"/>
+                </Style>
+            </TabControl.Resources>
+            <TabItem Header="📊 Stock Status &amp; Data Inspector" IsSelected="True">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <WrapPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,8" VerticalAlignment="Center">
+                        <TextBlock x:Name="TbExpectedEod" Text="Expected EOD: -" VerticalAlignment="Center" Foreground="#66BB6A" FontWeight="SemiBold" Margin="0,0,14,0" FontSize="11"/>
+                        <TextBlock Text="Status:" VerticalAlignment="Center" Foreground="{DynamicResource TextLabelFg}" Margin="0,0,6,0" FontSize="11"/>
+                        <ComboBox x:Name="CbDataStatusFilter" Width="135" Height="24" Margin="0,0,10,0" SelectionChanged="CbDataStatusFilter_SelectionChanged">
+                            <ComboBoxItem Content="All" Tag="All" IsSelected="True"/>
+                            <ComboBoxItem Content="Up to Date (EOD)" Tag="Up to Date (EOD)"/>
+                            <ComboBoxItem Content="Outdated" Tag="Outdated"/>
+                            <ComboBoxItem Content="Missing" Tag="Missing"/>
+                        </ComboBox>
+                        <TextBlock Text="Search:" VerticalAlignment="Center" Foreground="{DynamicResource TextLabelFg}" Margin="0,0,6,0" FontSize="11"/>
+                        <TextBox x:Name="TxtDataSearch" Width="130" Height="24" VerticalContentAlignment="Center" Padding="4,0" Margin="0,0,10,0"
+                                 Background="{DynamicResource ControlBg}" Foreground="{DynamicResource TextFg}" BorderBrush="{DynamicResource Border}"
+                                 TextChanged="TxtDataSearch_TextChanged"/>
+                        <Button x:Name="BtnRefreshDataStatus" Content="🔄 Refresh" Height="24" Padding="8,0" Margin="0,0,8,0"
+                                Background="#333337" Foreground="White" Click="BtnRefreshDataStatus_Click"/>
+                        <Button x:Name="BtnUpdateOutdated" Content="📥 Update Outdated / Missing (Post-EOD)" Height="24" Padding="10,0"
+                                Background="{DynamicResource AccentBg}" Foreground="White" FontWeight="SemiBold" Click="BtnUpdateOutdated_Click"/>
+                    </WrapPanel>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.3*"/>
+                            <ColumnDefinition Width="6"/>
+                            <ColumnDefinition Width="1*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <DataGrid x:Name="DgStockDataStatus" Grid.Column="0" AutoGenerateColumns="False" IsReadOnly="True" CanUserSortColumns="True"
+                                  SelectionMode="Single" SelectionChanged="DgStockDataStatus_SelectionChanged"
+                                  Background="Transparent" BorderBrush="{DynamicResource Border}" BorderThickness="1" GridLinesVisibility="None"
+                                  HeadersVisibility="Column" RowBackground="Transparent" AlternatingRowBackground="#05ffffff" Foreground="{DynamicResource TextFg}">
+                            <DataGrid.Resources>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="{DynamicResource HeaderBg}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource TextLabelFg}"/>
+                                    <Setter Property="Padding" Value="6,4"/>
+                                    <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                    <Setter Property="BorderBrush" Value="{DynamicResource Border}"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                </Style>
+                            </DataGrid.Resources>
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Symbol" Binding="{Binding Symbol}" Width="95" FontWeight="Bold"/>
+                                <DataGridTextColumn Header="Company" Binding="{Binding CompanyName}" Width="140"/>
+                                <DataGridTextColumn Header="First Date" Binding="{Binding FirstDate}" Width="82"/>
+                                <DataGridTextColumn Header="Last Date" Binding="{Binding LastDate}" Width="82"/>
+                                <DataGridTextColumn Header="Candles" Binding="{Binding CandleCount, StringFormat={}{0:N0}}" Width="65"/>
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <GridSplitter Grid.Column="1" Width="4" HorizontalAlignment="Center" VerticalAlignment="Stretch" Background="{DynamicResource Border}"/>
+
+                        <Grid Grid.Column="2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock x:Name="TbCandlePreviewHeader" Grid.Row="0" Text="Select a stock to inspect available cached candles" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextLabelFg}" Margin="0,0,0,4"/>
+                            <DataGrid x:Name="DgCandlePreview" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserSortColumns="True"
+                                      Background="Transparent" BorderBrush="{DynamicResource Border}" BorderThickness="1" GridLinesVisibility="None"
+                                      HeadersVisibility="Column" RowBackground="Transparent" AlternatingRowBackground="#05ffffff" Foreground="{DynamicResource TextFg}">
+                                <DataGrid.Resources>
+                                    <Style TargetType="DataGridColumnHeader">
+                                        <Setter Property="Background" Value="{DynamicResource HeaderBg}"/>
+                                        <Setter Property="Foreground" Value="{DynamicResource TextLabelFg}"/>
+                                        <Setter Property="Padding" Value="6,4"/>
+                                        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                        <Setter Property="BorderBrush" Value="{DynamicResource Border}"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                    </Style>
+                                </DataGrid.Resources>
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Date" Binding="{Binding Date, StringFormat={}{0:yyyy-MM-dd}}" Width="82"/>
+                                    <DataGridTextColumn Header="Open" Binding="{Binding Open, StringFormat={}{0:N2}}" Width="65"/>
+                                    <DataGridTextColumn Header="High" Binding="{Binding High, StringFormat={}{0:N2}}" Width="65"/>
+                                    <DataGridTextColumn Header="Low" Binding="{Binding Low, StringFormat={}{0:N2}}" Width="65"/>
+                                    <DataGridTextColumn Header="Close" Binding="{Binding Close, StringFormat={}{0:N2}}" Width="65"/>
+                                    <DataGridTextColumn Header="Volume" Binding="{Binding Volume, StringFormat={}{0:N0}}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Watchlist Bulk Download">
+                <Grid Margin="12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="Select Watchlist to Download:" VerticalAlignment="Center" Foreground="{DynamicResource TextLabelFg}" Margin="0,0,10,0"/>
+                        <ComboBox x:Name="CbDownloadWatchlist" Width="200" Height="24" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+                    </StackPanel>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="Download Range:" VerticalAlignment="Center" Foreground="{DynamicResource TextLabelFg}" Margin="0,0,10,0"/>
+                        <RadioButton x:Name="RbRangeIpo" Content="Since IPO (Full)" IsChecked="True" Foreground="{DynamicResource TextFg}" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                        <RadioButton x:Name="RbRangeFiveYears" Content="Last 5 Years" Foreground="{DynamicResource TextFg}" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                        <RadioButton x:Name="RbRangeOneYear" Content="Last 1 Year" Foreground="{DynamicResource TextFg}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <Button x:Name="BtnDownloadWatchlist" Grid.Row="2" Content="📥 Download Watchlist Data" Background="{DynamicResource AccentBg}" Foreground="White" Height="28" Width="200" HorizontalAlignment="Left" Click="BtnDownloadWatchlist_Click"/>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Single Stock Download">
+                <Grid Margin="12">
+                    <StackPanel Orientation="Vertical">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="Enter Stock Symbol (e.g. SBIN):" VerticalAlignment="Center" Foreground="{DynamicResource TextLabelFg}" Margin="0,0,10,0"/>
+                            <TextBox x:Name="TxtSingleSymbol" Width="100" Height="24" VerticalContentAlignment="Center" Background="{DynamicResource ControlBg}" Foreground="{DynamicResource TextFg}" BorderBrush="{DynamicResource Border}"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                            <TextBlock Text="Download Range:" VerticalAlignment="Center" Foreground="{DynamicResource TextLabelFg}" Margin="0,0,10,0"/>
+                            <RadioButton x:Name="RbSingleRangeIpo" Content="Since IPO (Full)" IsChecked="True" Foreground="{DynamicResource TextFg}" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                            <RadioButton x:Name="RbSingleRangeFiveYears" Content="Last 5 Years" Foreground="{DynamicResource TextFg}" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                            <RadioButton x:Name="RbSingleRangeOneYear" Content="Last 1 Year" Foreground="{DynamicResource TextFg}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <Button x:Name="BtnDownloadSingle" Content="📥 Download Single Stock" Background="#444447" Foreground="White" Height="28" Width="180" HorizontalAlignment="Left" Click="BtnDownloadSingle_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <!-- Progress / Status -->
+        <StackPanel Grid.Row="3" Margin="0,15,0,10">
+            <ProgressBar x:Name="PbDownloadProgress" Height="10" Minimum="0" Maximum="100" Value="0" Background="{DynamicResource ControlBg}" Foreground="{DynamicResource AccentBg}" Visibility="Collapsed"/>
+            <TextBlock x:Name="TbDownloadStatus" Text="Ready." FontSize="11" Foreground="{DynamicResource TextLabelFg}" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <!-- Footer -->
+        <Grid Grid.Row="4" Margin="0,5,0,0">
+            <Button x:Name="BtnClearCache" Content="🗑️ Clear DB Cache" Background="#662222" Foreground="White" Height="26" Width="130" HorizontalAlignment="Left" Click="BtnClearCache_Click"/>
+            <Button x:Name="BtnClose" Content="Close" Background="#444447" Foreground="White" Height="26" Width="80" HorizontalAlignment="Right" Click="BtnClose_Click"/>
+        </Grid>
+    </Grid>
+</Window>

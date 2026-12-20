@@ -1,0 +1,109 @@
+<Window x:Class="EquityAvwapApp.LogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="System Logs" Height="500" Width="700"
+        Background="#121212" TextElement.Foreground="#FFFFFF"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <Window.Resources>
+        <!-- Custom TabItem Style for Dark Theme -->
+        <Style TargetType="TabItem">
+            <Setter Property="Background" Value="#1E1E1E"/>
+            <Setter Property="Foreground" Value="#CCCCCC"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,6"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="Border" Background="{TemplateBinding Background}" BorderThickness="0,0,0,2" BorderBrush="Transparent" Padding="{TemplateBinding Padding}" Margin="0,0,4,0">
+                            <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#2B2B2D"/>
+                                <Setter Property="Foreground" Value="#007ACC"/>
+                                <Setter TargetName="Border" Property="BorderBrush" Value="#007ACC"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0" Text="APPLICATION SYSTEM LOGS" FontSize="16" FontWeight="Bold" Foreground="#007ACC" Margin="0,0,0,10"/>
+
+        <!-- Tabbed Log Area -->
+        <TabControl Grid.Row="1" Background="Transparent" BorderThickness="0" Margin="0,5,0,0">
+            <TabItem Header="SYSTEM LOGS">
+                <TextBox x:Name="TxtLogs" IsReadOnly="True" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                         Background="#1E1E1E" Foreground="#00E676" BorderBrush="#2B2B2D" BorderThickness="1"
+                         FontFamily="Consolas" FontSize="12" Padding="8" TextWrapping="Wrap"/>
+            </TabItem>
+            <TabItem Header="FYERS API LOGS">
+                <TextBox x:Name="TxtFyersLogs" IsReadOnly="True" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                         Background="#1E1E1E" Foreground="#FFC107" BorderBrush="#2B2B2D" BorderThickness="1"
+                         FontFamily="Consolas" FontSize="12" Padding="8" TextWrapping="Wrap"/>
+            </TabItem>
+        </TabControl>
+
+        <!-- Action Buttons -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Copy Logs" Background="#2B2B2D" Foreground="White" Width="100" Height="28" Margin="0,0,8,0" Click="BtnCopy_Click">
+                <Button.Resources>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="3">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Button.Resources>
+            </Button>
+            <Button Content="Clear Logs" Background="#2B2B2D" Foreground="White" Width="100" Height="28" Margin="0,0,8,0" Click="BtnClear_Click">
+                <Button.Resources>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="3">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Button.Resources>
+            </Button>
+            <Button Content="Close" IsCancel="True" Background="#D32F2F" Foreground="White" Width="90" Height="28" Click="BtnClose_Click">
+                <Button.Resources>
+                    <Style TargetType="Button">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" CornerRadius="3">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Button.Resources>
+            </Button>
+        </StackPanel>
+    </Grid>
+</Window>
